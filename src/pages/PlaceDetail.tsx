@@ -6,8 +6,6 @@ import {
   MapPin,
   Navigation,
   ArrowLeft,
-  ArrowRight,
-  Compass,
   Sparkles,
 } from 'lucide-react';
 import { Seo } from '@/components/Seo';
@@ -15,7 +13,7 @@ import { PageBanner } from '@/components/PageBanner';
 import { LazyImage } from '@/components/LazyImage';
 import { Lightbox } from '@/components/Lightbox';
 import { PlaceCard } from '@/components/PlaceCard';
-import { SectionHeading, GoldDivider, ButtonLink } from '@/components/ui';
+import { SectionHeading, GoldDivider } from '@/components/ui';
 import { Reveal } from '@/components/Reveal';
 import { getPlace, places } from '@/data/places';
 import { siteConfig } from '@/data/site';
@@ -183,13 +181,10 @@ export default function PlaceDetail() {
         </section>
       )}
 
-      <div className="container-x flex flex-wrap justify-between gap-4 py-10">
+      <div className="container-x flex flex-wrap justify-start gap-4 py-10">
         <Link to="/explore" className="btn-outline">
           <ArrowLeft className="h-4 w-4" /> Back to Explore
         </Link>
-        <ButtonLink to="/contact" variant="gold">
-          <Compass className="h-4 w-4" /> Ask a question <ArrowRight className="h-4 w-4" />
-        </ButtonLink>
       </div>
 
       <Lightbox images={gallery} index={lightbox} onClose={() => setLightbox(null)} onNav={setLightbox} />

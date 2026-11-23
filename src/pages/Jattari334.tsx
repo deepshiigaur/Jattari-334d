@@ -1309,9 +1309,6 @@ function ClosingCta() {
             <ButtonLink to="/explore" variant="gold">
               <Compass className="h-5 w-5" /> Explore Places <ArrowRight className="h-4 w-4" />
             </ButtonLink>
-            <ButtonLink to="/contact" variant="outline">
-              Contact Us <ArrowRight className="h-4 w-4" />
-            </ButtonLink>
           </div>
         </Reveal>
       </div>

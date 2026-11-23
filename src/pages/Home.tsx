@@ -143,9 +143,7 @@ function Hero() {
 
       <div className="container-x relative z-10 py-32 sm:py-36">
         <div className="max-w-3xl">
-          <span className="badge badge-gold border-gold/40 bg-white/10 text-gold backdrop-blur-md">
-          </span>
-          <h1 className="mt-5 font-display text-5xl font-bold leading-[1.2] text-cream sm:text-6xl lg:text-7xl">
+          <h1 className="font-display text-5xl font-bold leading-[1.2] text-cream sm:text-6xl lg:text-7xl">
             {words.map((w, i) => (
               <motion.span
                 key={i}
@@ -1791,9 +1789,6 @@ function CtaBanner() {
           <div className="mt-8 flex flex-wrap justify-center gap-4">
             <Link to="/explore" className="btn-gold">
               <Compass className="h-5 w-5" /> Explore
-            </Link>
-            <Link to="/contact" className="btn-outline-white">
-              Contact Us <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
         </Reveal>

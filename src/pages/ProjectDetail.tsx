@@ -5,7 +5,6 @@ import {
   Calendar,
   Wallet,
   ArrowLeft,
-  ArrowRight,
   CheckCircle2,
   Circle,
   TrendingUp,
@@ -165,12 +164,9 @@ export default function ProjectDetail() {
         </section>
       )}
 
-      <div className="container-x flex flex-wrap justify-between gap-4 py-10">
+      <div className="container-x flex flex-wrap justify-start gap-4 py-10">
         <Link to="/projects" className="btn-outline">
           <ArrowLeft className="h-4 w-4" /> Back to Projects
-        </Link>
-        <Link to="/contact" className="btn-gold">
-          Get involved <ArrowRight className="h-4 w-4" />
         </Link>
       </div>
 

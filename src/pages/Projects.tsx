@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
@@ -59,13 +59,39 @@ export default function Projects() {
   const [canScrollPrevious, setCanScrollPrevious] = useState(false);
   const [canScrollNext, setCanScrollNext] = useState(false);
 
+  const scrollProjects = useCallback((direction: -1 | 1) => {
+    const carousel = carouselRef.current;
+    const firstCard = carousel?.querySelector<HTMLElement>('.project-carousel-card');
+    const track = carousel?.querySelector<HTMLElement>('.project-carousel-track');
+    if (!carousel || !firstCard || !track) return;
+
+    const maxScrollLeft = carousel.scrollWidth - carousel.clientWidth;
+    if (maxScrollLeft <= 1) return;
+
+    const gap = Number.parseFloat(window.getComputedStyle(track).columnGap) || 0;
+    const step = firstCard.getBoundingClientRect().width + gap;
+    const atStart = carousel.scrollLeft <= 1;
+    const atEnd = carousel.scrollLeft >= maxScrollLeft - 1;
+
+    if ((direction < 0 && atStart) || (direction > 0 && atEnd)) {
+      carousel.scrollTo({
+        left: direction > 0 ? 0 : maxScrollLeft,
+        behavior: 'smooth',
+      });
+      return;
+    }
+
+    carousel.scrollBy({ left: direction * step, behavior: 'smooth' });
+  }, []);
+
   useEffect(() => {
     const carousel = carouselRef.current;
     if (!carousel) return;
 
     const updateScrollButtons = () => {
-      setCanScrollPrevious(carousel.scrollLeft > 1);
-      setCanScrollNext(carousel.scrollLeft + carousel.clientWidth < carousel.scrollWidth - 1);
+      const canScroll = carousel.scrollWidth > carousel.clientWidth + 1;
+      setCanScrollPrevious(canScroll);
+      setCanScrollNext(canScroll);
     };
 
     const resizeObserver = new ResizeObserver(updateScrollButtons);
@@ -81,18 +107,32 @@ export default function Projects() {
     };
   }, []);
 
-  const scrollProjects = (direction: -1 | 1) => {
+  useEffect(() => {
     const carousel = carouselRef.current;
-    const firstCard = carousel?.querySelector<HTMLElement>('.project-carousel-card');
-    const track = carousel?.querySelector<HTMLElement>('.project-carousel-track');
-    if (!carousel || !firstCard || !track) return;
+    if (!carousel || projects.length < 2) return;
 
-    const gap = Number.parseFloat(window.getComputedStyle(track).columnGap) || 0;
-    carousel.scrollBy({
-      left: direction * (firstCard.getBoundingClientRect().width + gap),
-      behavior: 'auto',
-    });
-  };
+    const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (motionPreference.matches) return;
+
+    const intervalId = window.setInterval(() => {
+      const bounds = carousel.getBoundingClientRect();
+      const isVisible = bounds.bottom > 0 && bounds.top < window.innerHeight;
+      if (
+        !isVisible ||
+        document.hidden ||
+        carousel.matches(':hover') ||
+        carousel.contains(document.activeElement)
+      ) {
+        return;
+      }
+
+      scrollProjects(1);
+    }, 4000);
+
+    return () => {
+      window.clearInterval(intervalId);
+    };
+  }, [scrollProjects]);
 
   return (
     <>
@@ -108,7 +148,7 @@ export default function Projects() {
         image="/images/projects/skyline-aero-homes-banner.png"
       />
 
-      <section className="py-16 sm:py-20">
+      <section className="projects-page-projects py-16 sm:py-20 dark:bg-royal">
         <div className="container-x">
           <SectionHeading
             eyebrow="Town projects"
@@ -161,7 +201,7 @@ export default function Projects() {
         </div>
       </section>
 
-      <section className="corridor-gold-section py-16 sm:py-20">
+      <section className="projects-page-corridor corridor-gold-section py-16 sm:py-20">
         <div className="container-x">
           <div className="corridor-section-heading">
             <SectionHeading
@@ -174,7 +214,7 @@ export default function Projects() {
             {corridorHighlights.map(({ icon: Icon, title, description }) => (
               <Reveal key={title} className="border-t border-royal-deep/25 pt-6">
                 <article className="h-full">
-                  <span className="mb-5 flex h-10 w-10 items-center justify-center text-royal-deep">
+                  <span className="corridor-highlight-icon mb-5 flex h-10 w-10 items-center justify-center">
                     <Icon className="h-6 w-6" />
                   </span>
                   <h3 className="font-display text-2xl font-semibold">{title}</h3>
@@ -189,7 +229,7 @@ export default function Projects() {
         </div>
       </section>
 
-      <section aria-labelledby="regional-updates-title" className="py-16 sm:py-20">
+      <section aria-labelledby="regional-updates-title" className="projects-page-updates py-16 sm:py-20 dark:bg-royal">
         <div className="container-x">
           <SectionHeading
             titleId="regional-updates-title"
@@ -205,7 +245,7 @@ export default function Projects() {
                     <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gold/15 text-maroon dark:text-gold">
                       <Icon aria-hidden="true" className="h-5 w-5" />
                     </span>
-                    <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-gold-dark dark:text-gold">
+                    <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-royal-deep dark:text-gold">
                       {label}
                     </p>
                   </div>
