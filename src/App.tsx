@@ -1,0 +1,38 @@
+import { Routes, Route } from 'react-router-dom';
+import { Layout } from '@/components/Layout';
+import { Splash } from '@/components/Splash';
+import { ToastProvider } from '@/hooks/useToast';
+import Home from '@/pages/Home';
+import Jattari334 from '@/pages/Jattari334';
+import Explore from '@/pages/Explore';
+import PlaceDetail from '@/pages/PlaceDetail';
+import MarketsMalls from '@/pages/MarketsMalls';
+import MarketDetail from '@/pages/MarketDetail';
+import Projects from '@/pages/Projects';
+import ProjectDetail from '@/pages/ProjectDetail';
+import Contact from '@/pages/Contact';
+import Sitemap from '@/pages/Sitemap';
+import NotFound from '@/pages/NotFound';
+
+export default function App() {
+  return (
+    <ToastProvider>
+      <Splash />
+      <Layout>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/jattari-334" element={<Jattari334 />} />
+          <Route path="/explore" element={<Explore />} />
+          <Route path="/explore/:slug" element={<PlaceDetail />} />
+          <Route path="/markets-malls" element={<MarketsMalls />} />
+          <Route path="/markets-malls/:slug" element={<MarketDetail />} />
+          <Route path="/projects" element={<Projects />} />
+          <Route path="/projects/:slug" element={<ProjectDetail />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="/sitemap" element={<Sitemap />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </Layout>
+    </ToastProvider>
+  );
+}

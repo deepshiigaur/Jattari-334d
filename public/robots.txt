@@ -1,0 +1,5 @@
+# Jattari — Town & Community Portal
+User-agent: *
+Allow: /
+
+Sitemap: https://jattari.in/sitemap.xml
