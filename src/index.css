@@ -497,18 +497,20 @@
   .project-carousel {
     @apply overflow-x-auto;
     scrollbar-width: none;
-    scroll-snap-type: x mandatory;
+    scroll-behavior: auto;
   }
   .project-carousel::-webkit-scrollbar {
     display: none;
   }
   .project-carousel-track {
-    @apply flex w-max gap-4;
+    @apply flex w-max;
+  }
+  .project-carousel-set {
+    @apply flex shrink-0 gap-4 pr-4;
   }
   .project-carousel-card {
     @apply shrink-0 overflow-hidden rounded-2xl border p-0;
     width: min(82vw, 22rem);
-    scroll-snap-align: start;
     border-color: var(--hl, rgba(212, 175, 55, 0.35));
     background-color: var(--pn, #fff);
   }

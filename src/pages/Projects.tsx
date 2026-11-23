@@ -14,6 +14,7 @@ import { Reveal } from '@/components/Reveal';
 import { SectionHeading } from '@/components/ui';
 import { ProjectCard } from '@/components/ProjectCard';
 import { projects } from '@/data/projects';
+import { usePrefersReducedMotion } from '@/hooks/useReducedMotion';
 
 const corridorHighlights = [
   {
@@ -56,31 +57,27 @@ const regionalUpdates = [
 
 export default function Projects() {
   const carouselRef = useRef<HTMLDivElement>(null);
+  const projectSetRef = useRef<HTMLDivElement>(null);
+  const manualPauseUntilRef = useRef(0);
   const [canScrollPrevious, setCanScrollPrevious] = useState(false);
   const [canScrollNext, setCanScrollNext] = useState(false);
+  const reducedMotion = usePrefersReducedMotion();
 
   const scrollProjects = useCallback((direction: -1 | 1) => {
     const carousel = carouselRef.current;
+    const projectSet = projectSetRef.current;
     const firstCard = carousel?.querySelector<HTMLElement>('.project-carousel-card');
-    const track = carousel?.querySelector<HTMLElement>('.project-carousel-track');
-    if (!carousel || !firstCard || !track) return;
+    if (!carousel || !projectSet || !firstCard) return;
 
-    const maxScrollLeft = carousel.scrollWidth - carousel.clientWidth;
-    if (maxScrollLeft <= 1) return;
+    const cycleWidth = projectSet.getBoundingClientRect().width;
+    if (cycleWidth <= carousel.clientWidth) return;
 
-    const gap = Number.parseFloat(window.getComputedStyle(track).columnGap) || 0;
+    const gap = Number.parseFloat(window.getComputedStyle(projectSet).columnGap) || 0;
     const step = firstCard.getBoundingClientRect().width + gap;
-    const atStart = carousel.scrollLeft <= 1;
-    const atEnd = carousel.scrollLeft >= maxScrollLeft - 1;
+    if (carousel.scrollLeft >= cycleWidth) carousel.scrollLeft -= cycleWidth;
+    if (direction < 0 && carousel.scrollLeft < step) carousel.scrollLeft += cycleWidth;
 
-    if ((direction < 0 && atStart) || (direction > 0 && atEnd)) {
-      carousel.scrollTo({
-        left: direction > 0 ? 0 : maxScrollLeft,
-        behavior: 'smooth',
-      });
-      return;
-    }
-
+    manualPauseUntilRef.current = performance.now() + 900;
     carousel.scrollBy({ left: direction * step, behavior: 'smooth' });
   }, []);
 
@@ -89,50 +86,92 @@ export default function Projects() {
     if (!carousel) return;
 
     const updateScrollButtons = () => {
-      const canScroll = carousel.scrollWidth > carousel.clientWidth + 1;
-      setCanScrollPrevious(canScroll);
-      setCanScrollNext(canScroll);
+      const projectSet = projectSetRef.current;
+      const canScroll = Boolean(projectSet && projectSet.scrollWidth > carousel.clientWidth + 1);
+      setCanScrollPrevious((current) => current === canScroll ? current : canScroll);
+      setCanScrollNext((current) => current === canScroll ? current : canScroll);
     };
 
     const resizeObserver = new ResizeObserver(updateScrollButtons);
     resizeObserver.observe(carousel);
+    if (projectSetRef.current) resizeObserver.observe(projectSetRef.current);
     updateScrollButtons();
-    carousel.addEventListener('scroll', updateScrollButtons, { passive: true });
     window.addEventListener('resize', updateScrollButtons);
 
     return () => {
       resizeObserver.disconnect();
-      carousel.removeEventListener('scroll', updateScrollButtons);
       window.removeEventListener('resize', updateScrollButtons);
     };
   }, []);
 
   useEffect(() => {
     const carousel = carouselRef.current;
-    if (!carousel || projects.length < 2) return;
+    const projectSet = projectSetRef.current;
+    if (!carousel || !projectSet || projects.length < 2 || reducedMotion) return;
 
-    const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
-    if (motionPreference.matches) return;
+    let isVisible = false;
+    let frameId: number | null = null;
+    let previousFrameTime = 0;
 
-    const intervalId = window.setInterval(() => {
-      const bounds = carousel.getBoundingClientRect();
-      const isVisible = bounds.bottom > 0 && bounds.top < window.innerHeight;
-      if (
-        !isVisible ||
-        document.hidden ||
-        carousel.matches(':hover') ||
-        carousel.contains(document.activeElement)
-      ) {
+    const stop = () => {
+      if (frameId !== null) window.cancelAnimationFrame(frameId);
+      frameId = null;
+      previousFrameTime = 0;
+    };
+
+    const tick = (time: number) => {
+      frameId = null;
+      if (!isVisible || document.hidden || carousel.contains(document.activeElement)) {
+        previousFrameTime = 0;
         return;
       }
 
-      scrollProjects(1);
-    }, 4000);
+      const elapsed = previousFrameTime ? Math.min(time - previousFrameTime, 50) : 0;
+      previousFrameTime = time;
+      if (time >= manualPauseUntilRef.current) {
+        const cycleWidth = projectSet.getBoundingClientRect().width;
+        if (cycleWidth > 0) {
+          carousel.scrollLeft += elapsed * 0.035;
+          if (carousel.scrollLeft >= cycleWidth) carousel.scrollLeft -= cycleWidth;
+        }
+      }
+
+      frameId = window.requestAnimationFrame(tick);
+    };
+
+    const start = () => {
+      if (frameId === null && isVisible && !document.hidden && !carousel.contains(document.activeElement)) {
+        frameId = window.requestAnimationFrame(tick);
+      }
+    };
+
+    const observer = new IntersectionObserver(([entry]) => {
+      isVisible = entry.isIntersecting;
+      if (isVisible) start();
+      else stop();
+    }, { threshold: 0.1 });
+    const handleVisibilityChange = () => {
+      if (document.hidden) stop();
+      else start();
+    };
+    const handleFocusChange = () => {
+      if (carousel.contains(document.activeElement)) stop();
+      else start();
+    };
+
+    observer.observe(carousel);
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+    carousel.addEventListener('focusin', handleFocusChange);
+    carousel.addEventListener('focusout', handleFocusChange);
 
     return () => {
-      window.clearInterval(intervalId);
+      observer.disconnect();
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
+      carousel.removeEventListener('focusin', handleFocusChange);
+      carousel.removeEventListener('focusout', handleFocusChange);
+      stop();
     };
-  }, [scrollProjects]);
+  }, [reducedMotion]);
 
   return (
     <>
@@ -185,16 +224,22 @@ export default function Projects() {
               aria-label="Town projects"
               aria-roledescription="carousel"
               tabIndex={0}
+              onPointerDown={() => {
+                manualPauseUntilRef.current = performance.now() + 900;
+              }}
               className="project-carousel focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
             >
               <div className="project-carousel-track">
-                {projects.map((project) => (
-                  <ProjectCard
-                    key={project.slug}
-                    project={project}
-                    compact
-                  />
-                ))}
+                <div ref={projectSetRef} className="project-carousel-set">
+                  {projects.map((project) => (
+                    <ProjectCard key={project.slug} project={project} compact />
+                  ))}
+                </div>
+                <div className="project-carousel-set" aria-hidden="true">
+                  {projects.map((project) => (
+                    <ProjectCard key={`duplicate-${project.slug}`} project={project} compact decorative />
+                  ))}
+                </div>
               </div>
             </div>
           </div>
