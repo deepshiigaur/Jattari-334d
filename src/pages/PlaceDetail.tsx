@@ -166,7 +166,7 @@ export default function PlaceDetail() {
       </section>
 
       {relatedPlaces.length > 0 && (
-        <section className="bg-cream/60 py-16 dark:bg-royal-deep/40">
+        <section className="related-places-section mx-4 overflow-hidden rounded-2xl bg-cream/60 py-16 dark:bg-royal-deep/40 sm:mx-6 lg:mx-8">
           <div className="container-x">
             <SectionHeading
               eyebrow="Keep exploring"

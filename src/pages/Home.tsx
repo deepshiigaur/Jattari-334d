@@ -112,13 +112,18 @@ function Hero() {
   return (
     <section ref={ref} className="relative isolate flex min-h-screen items-center overflow-hidden">
       <motion.div style={{ y, scale }} className="absolute inset-0 -z-10 h-full w-full">
-        <img
-          src="/images/jattari-fort.jpg"
-          alt="Stone archway and historic walls at Jattari Fort Ruins"
-          loading="eager"
-          decoding="async"
+        <video
+          autoPlay={!reduced}
+          muted
+          loop
+          playsInline
+          preload={reduced ? 'none' : 'metadata'}
+          poster="/images/jattari-fort.jpg"
+          aria-hidden="true"
           className="h-full w-full object-cover"
-        />
+        >
+          <source src="/videos/jattari-homepage.mp4" type="video/mp4" />
+        </video>
         <div className="hero-gradient absolute inset-0" />
       </motion.div>
 
@@ -383,7 +388,6 @@ function AboutImageLayer({
 function AboutTeaser() {
   const reducedMotion = usePrefersReducedMotion();
   const [desktopMotionEnabled, setDesktopMotionEnabled] = useState(false);
-  const [cursorVisible, setCursorVisible] = useState(false);
   const compositionRef = useRef<HTMLDivElement>(null);
   const copyRef = useRef<HTMLDivElement>(null);
   const timelineRef = useRef<HTMLOListElement>(null);
@@ -394,10 +398,6 @@ function AboutTeaser() {
   const pointerYBase = useMotionValue(0);
   const pointerX = useSpring(pointerXBase, { stiffness: 90, damping: 22 });
   const pointerY = useSpring(pointerYBase, { stiffness: 90, damping: 22 });
-  const cursorXBase = useMotionValue(-100);
-  const cursorYBase = useMotionValue(-100);
-  const cursorX = useSpring(cursorXBase, { stiffness: 260, damping: 28 });
-  const cursorY = useSpring(cursorYBase, { stiffness: 260, damping: 28 });
   const ctaXBase = useMotionValue(0);
   const ctaYBase = useMotionValue(0);
   const ctaX = useSpring(ctaXBase, { stiffness: 260, damping: 18 });
@@ -432,20 +432,11 @@ function AboutTeaser() {
     const bounds = compositionRef.current.getBoundingClientRect();
     pointerXBase.set(((event.clientX - bounds.left) / bounds.width - 0.5) * 2);
     pointerYBase.set(((event.clientY - bounds.top) / bounds.height - 0.5) * 2);
-
-    const target = event.target;
-    const overImage = target instanceof Element && target.closest('.about-image-frame');
-    setCursorVisible(Boolean(overImage));
-    if (overImage) {
-      cursorXBase.set(event.clientX - 24);
-      cursorYBase.set(event.clientY - 24);
-    }
   };
 
   const onCompositionMouseLeave = () => {
     pointerXBase.set(0);
     pointerYBase.set(0);
-    setCursorVisible(false);
   };
 
   const onCtaMouseMove = (event: React.MouseEvent<HTMLDivElement>) => {
@@ -716,16 +707,6 @@ function AboutTeaser() {
           </motion.div>
         </div>
       </div>
-
-      <motion.div
-        className="about-view-cursor"
-        style={{ x: cursorX, y: cursorY }}
-        animate={{ opacity: cursorVisible ? 1 : 0, scale: cursorVisible ? 1 : 0.72 }}
-        transition={{ duration: 0.16 }}
-        aria-hidden="true"
-      >
-        View
-      </motion.div>
     </section>
   );
 }

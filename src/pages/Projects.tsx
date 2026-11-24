@@ -184,7 +184,8 @@ export default function Projects() {
         title={<>Featured <span className="shimmer-text">Projects</span></>}
         subtitle="Explore the community projects and infrastructure initiatives shaping Jattari's future."
         crumbs={[{ label: 'Projects' }]}
-        image="/images/projects/skyline-aero-homes-banner.png"
+        image="/images/projects/flying-airplane-banner.jpg"
+        className="projects-page-banner"
       />
 
       <section className="projects-page-projects py-16 sm:py-20 dark:bg-royal">
@@ -194,29 +195,27 @@ export default function Projects() {
             title={<>A town in <span className="gold-text">progress</span></>}
             subtitle="Explore the public works and community initiatives shaping Jattari."
           />
-          <div className="mt-10">
-            <div className="mb-4 flex justify-end gap-2">
-              <button
-                type="button"
-                className="project-carousel-nav-button"
-                aria-label="Previous town project"
-                aria-controls="town-projects-carousel"
-                disabled={!canScrollPrevious}
-                onClick={() => scrollProjects(-1)}
-              >
-                <ArrowLeft aria-hidden="true" className="h-5 w-5" />
-              </button>
-              <button
-                type="button"
-                className="project-carousel-nav-button"
-                aria-label="Next town project"
-                aria-controls="town-projects-carousel"
-                disabled={!canScrollNext}
-                onClick={() => scrollProjects(1)}
-              >
-                <ArrowRight aria-hidden="true" className="h-5 w-5" />
-              </button>
-            </div>
+          <div className="project-carousel-shell mt-10">
+            <button
+              type="button"
+              className="project-carousel-nav-button project-carousel-nav-button-prev"
+              aria-label="Previous town project"
+              aria-controls="town-projects-carousel"
+              disabled={!canScrollPrevious}
+              onClick={() => scrollProjects(-1)}
+            >
+              <ArrowLeft aria-hidden="true" className="h-5 w-5" />
+            </button>
+            <button
+              type="button"
+              className="project-carousel-nav-button project-carousel-nav-button-next"
+              aria-label="Next town project"
+              aria-controls="town-projects-carousel"
+              disabled={!canScrollNext}
+              onClick={() => scrollProjects(1)}
+            >
+              <ArrowRight aria-hidden="true" className="h-5 w-5" />
+            </button>
             <div
               ref={carouselRef}
               id="town-projects-carousel"

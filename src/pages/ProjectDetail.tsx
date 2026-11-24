@@ -70,44 +70,31 @@ export default function ProjectDetail() {
       </section>
 
       <section className="py-16">
+        <div className="container-x">
+          <Reveal delay={0.1}>
+            <div className="mt-8 border-y border-gold/30 py-5">
+              <div className="flex items-center justify-between gap-4">
+                <span className="font-semibold text-royal-deep dark:text-cream">Progress</span>
+                <span className="font-display text-2xl font-bold gold-text">{project.progress}%</span>
+              </div>
+              <div className="mt-3 h-px bg-royal-deep/15 dark:bg-cream/20">
+                <motion.div
+                  initial={{ width: 0 }}
+                  whileInView={{ width: `${project.progress}%` }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 1, ease: 'easeOut' }}
+                  className="h-full bg-gold"
+                />
+              </div>
+            </div>
+          </Reveal>
+
+        </div>
+      </section>
+
+      <section className="pb-16">
         <div className="container-x grid gap-12 lg:grid-cols-3">
           <div className="lg:col-span-2">
-            <Reveal delay={0.1}>
-              <div className="mt-8 border-y border-gold/30 py-5">
-                <div className="flex items-center justify-between gap-4">
-                  <span className="font-semibold text-royal-deep dark:text-cream">Progress</span>
-                  <span className="font-display text-2xl font-bold gold-text">{project.progress}%</span>
-                </div>
-                <div className="mt-3 h-px bg-royal-deep/15 dark:bg-cream/20">
-                  <motion.div
-                    initial={{ width: 0 }}
-                    whileInView={{ width: `${project.progress}%` }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 1, ease: 'easeOut' }}
-                    className="h-full bg-gold"
-                  />
-                </div>
-              </div>
-            </Reveal>
-
-            <Reveal delay={0.15}>
-              <h3 className="mt-10 font-display text-2xl font-bold text-royal-deep dark:text-cream">Timeline</h3>
-              <ol className="mt-5 space-y-5 border-l-2 border-gold/30 pl-6">
-                {project.timeline.map((t, i) => {
-                  const isDone = project.progress === 100 || i < project.timeline.length - 1;
-                  return (
-                    <li key={i} className="relative">
-                      <span className="absolute -left-[31px] top-1 flex h-5 w-5 items-center justify-center rounded-full border-2 border-gold bg-royal-deep">
-                        {isDone ? <CheckCircle2 className="h-3.5 w-3.5 text-gold" /> : <Circle className="h-3 w-3 text-gold/50" />}
-                      </span>
-                      <span className="text-xs font-semibold uppercase tracking-wider text-gold-dark dark:text-gold">{t.date}</span>
-                      <p className="mt-1.5 text-sm text-charcoal/80 dark:text-cream/80">{t.event}</p>
-                    </li>
-                  );
-                })}
-              </ol>
-            </Reveal>
-
             <Reveal delay={0.2}>
               <h3 className="mt-10 font-display text-2xl font-bold text-royal-deep dark:text-cream">Gallery</h3>
               <div className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3">
@@ -128,7 +115,6 @@ export default function ProjectDetail() {
               </div>
             </Reveal>
           </div>
-
           <aside>
             <Reveal delay={0.15}>
               <div className="detail-info">
@@ -149,8 +135,30 @@ export default function ProjectDetail() {
         </div>
       </section>
 
+      <section className="pb-16">
+        <div className="container-x">
+          <Reveal>
+            <h3 className="font-display text-2xl font-bold text-royal-deep dark:text-cream">Timeline</h3>
+            <ol className="mt-5 grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+              {project.timeline.map((t, i) => {
+                const isDone = project.progress === 100 || i < project.timeline.length - 1;
+                return (
+                  <li key={i} className="relative border-t border-gold/30 pt-5">
+                    <span className="absolute -top-2.5 left-0 flex h-5 w-5 items-center justify-center rounded-full border-2 border-gold bg-cream dark:bg-royal-deep">
+                      {isDone ? <CheckCircle2 className="h-3.5 w-3.5 text-gold" /> : <Circle className="h-3 w-3 text-gold/50" />}
+                    </span>
+                    <span className="text-xs font-semibold uppercase tracking-wider text-gold-dark dark:text-gold">{t.date}</span>
+                    <p className="mt-1.5 text-sm text-charcoal/80 dark:text-cream/80">{t.event}</p>
+                  </li>
+                );
+              })}
+            </ol>
+          </Reveal>
+        </div>
+      </section>
+
       {relatedProjects.length > 0 && (
-        <section className="bg-cream/60 py-16 dark:bg-royal-deep/40">
+        <section className="related-projects-section bg-cream/60 py-16 dark:bg-royal-deep/40">
           <div className="container-x">
             <SectionHeading eyebrow="More" title={<>Related <span className="gold-text">Projects</span></>} />
             <StaggerGroup className="mt-10">
