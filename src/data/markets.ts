@@ -9,7 +9,7 @@ export interface Market {
   type: MarketType;
   image: string;
   gallery: string[];
-  distanceKm: number;
+  distanceKm?: number;
   rating?: number;
   address: string;
   hours: string;
@@ -21,6 +21,7 @@ export interface Market {
   officialWebsite?: string;
   imageAlt?: string;
   isJewarCorridor?: boolean;
+  openDays?: string[];
   tags: string[];
   phone?: string;
   description: string;
@@ -64,6 +65,25 @@ const existingMarkets: Market[] = [
       'Clustered around the heritage clock tower, this market specialises in mobile accessories, electronics repair, branded footwear and renowned local sweet shops. The evening sweet-stall circuit — peda, gulab jamun and gajak — is a local ritual.',
     facilities: ['Two-wheeler parking', 'Free Wi-Fi zone', 'First-aid post'],
     mapsQuery: 'Ghanta Ghar Chowk, Jattari',
+  },
+  {
+    slug: 'patanjali-arogya-kendra',
+    name: 'Patanjali Arogya Kendra',
+    type: 'Supermarket',
+    image: '/images/places/patanjali-hub-storefront.png',
+    imageAlt: 'Illustrative Patanjali Hub storefront; not a verified photo of the Jattari outlet.',
+    gallery: [],
+    openDays: ['Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+    address: 'Ground Floor, Usarah Road, Jattari, Aligarh 202137',
+    hours: 'Tuesday-Sunday, 9:00 AM-9:00 PM (confirm current hours).',
+    tags: ['Ayurvedic medicine', 'Personal care', 'Natural healthcare', 'Natural food'],
+    phone: '+91 97614 27569',
+    description:
+      'The official Patanjali store locator lists this grocery outlet on Usarah Road, with natural personal care, Ayurvedic medicine, healthcare and food products. Call ahead or check the listing for current hours and product availability. The supplied storefront image is illustrative, not a verified photo of this outlet.',
+    facilities: [],
+    mapsQuery: 'Patanjali Arogya Kendra, Ground Floor, Usarah Road, Jattari, Aligarh 202137',
+    officialWebsite:
+      'https://patanjalistores.patanjaliayurved.org/patanjali-arogya-kendra-grocery-stores-jattari-aligarh-268499/Home?utm_source=locator&utm_medium=googleplaces',
   },
   {
     slug: 'tappal-road-vegetable-mandi',
@@ -276,6 +296,9 @@ export function getMarketAvailability(market: Market, now = new Date()): MarketA
   const weekday = parts.find((part) => part.type === 'weekday')?.value;
   const hour = Number(parts.find((part) => part.type === 'hour')?.value);
   const minute = Number(parts.find((part) => part.type === 'minute')?.value);
+  if (market.openDays && !market.openDays.includes(weekday ?? '')) {
+    return { kind: 'closed', label: 'Closed', isOpenNow: false };
+  }
   const currentMinutes = hour * 60 + minute;
   const sundayOnly = /^Sundays only/i.test(market.hours);
   const intervals = [...market.hours.matchAll(/(\d{1,2}(?::\d{2})?\s*[AP]M)\s*[–-]\s*(\d{1,2}(?::\d{2})?\s*[AP]M)/gi)]

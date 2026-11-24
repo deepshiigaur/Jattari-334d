@@ -17,15 +17,15 @@
     --ch: #F7EBC6;
   }
   :root[data-theme="dark"] {
-    --pg: #0A1226;
+    --pg: #0B1F4B;
     --tx: #FFF8E7;
-    --mu: #9FA8C2;
+    --mu: #CBD5E1;
     --ac: #F5C542;
     --acx: #0B1F4B;
     --gd: #F5C542;
-    --pn: #101C3A;
-    --hl: #26335A;
-    --ch: #1B2A52;
+    --pn: #142B5C;
+    --hl: #354D7A;
+    --ch: #183361;
   }
   * {
     -webkit-tap-highlight-color: transparent;
@@ -179,6 +179,40 @@
     background: linear-gradient(120deg, rgba(11,31,75,0.92), rgba(30,58,138,0.72), rgba(91,15,26,0.8), rgba(11,31,75,0.88));
     background-size: 240% 240%;
     animation: royal-gradient-shift 20s ease-in-out infinite;
+  }
+  .dark .hero-gradient {
+    background: linear-gradient(120deg, rgba(11,31,75,0.92), rgba(30,58,138,0.82), rgba(30,58,138,0.8), rgba(11,31,75,0.88));
+  }
+  .dark .site-navbar {
+    background: linear-gradient(135deg, #1E3A8A, #0B1F4B);
+    border-color: rgba(245, 197, 66, 0.55);
+  }
+  .dark .site-nav-link {
+    color: #F5C542;
+  }
+  .dark .site-nav-link:hover {
+    background: rgba(255, 248, 231, 0.12);
+    color: #FFF8E7;
+  }
+  .dark .site-nav-active {
+    border-color: rgba(245, 197, 66, 0.45);
+    background: rgba(30, 58, 138, 0.85);
+  }
+  .dark .site-navbar-cta {
+    background: linear-gradient(135deg, #F5C542, #D4AF37);
+    color: #0B1F4B;
+  }
+  .dark .site-theme-toggle {
+    border-color: rgba(245, 197, 66, 0.6);
+    background: rgba(255, 248, 231, 0.08);
+    color: #F5C542;
+  }
+  .dark .site-theme-toggle:hover {
+    background: #F5C542;
+    color: #0B1F4B;
+  }
+  .dark .site-menu-toggle {
+    color: #F5C542;
   }
   .projects-page-banner img {
     object-position: center top;
@@ -1295,7 +1329,7 @@
     padding: 0.3rem 0.7rem;
     border-radius: 999px;
     background: #fff8e7;
-    color: #fff8e7;
+    color: #0b1f4b;
     font-size: 0.67rem;
     font-weight: 600;
     letter-spacing: 0.03em;
@@ -2184,6 +2218,297 @@
   .project-stack-copy {
     @apply p-5;
   }
+}
+
+.dark main section {
+  background-color: #0B1F4B !important;
+  color: #FFF8E7;
+}
+
+.dark main section:is([class*="bg-maroon-gradient"], [class*="from-maroon"], [class*="via-maroon"]) {
+  background-color: #5B0F1A !important;
+  background-image: none !important;
+}
+
+.dark main section.corridor-gold-section {
+  background-color: #5B0F1A !important;
+  background-image: none !important;
+}
+
+.dark main section h1,
+.dark main section h2,
+.dark main section h3,
+.dark main section h4,
+.dark main section h5 {
+  color: #FFF8E7 !important;
+}
+
+.dark main section p,
+.dark main section li,
+.dark main section dt,
+.dark main section dd {
+  color: #E8EDF7 !important;
+}
+
+.dark main section .section-eyebrow,
+.dark main section .editorial-kicker,
+.dark main section [class*="text-gold"],
+.dark main section [class*="text-maroon"] {
+  color: #F5C542 !important;
+}
+
+.dark main section [class*="text-charcoal"],
+.dark main section [class*="text-royal-deep"]:not(.btn-gold):not(.btn-maroon) {
+  color: #FFF8E7 !important;
+}
+
+.dark main section a:hover:not(.btn-gold):not(.btn-maroon) {
+  color: #F5C542 !important;
+}
+
+.dark main section .btn-gold {
+  color: #0B1F4B !important;
+}
+
+.dark main section .btn-maroon {
+  border: 1px solid rgba(245, 197, 66, 0.65);
+  background: #5B0F1A !important;
+  color: #FFF8E7 !important;
+}
+
+.dark main section .btn-outline:hover {
+  color: #0B1F4B !important;
+}
+
+.dark main section .about-timeline-copy,
+.dark main section .history-timeline-text {
+  color: #E8EDF7 !important;
+}
+
+.dark main section .history-timeline-tag {
+  color: #F5C542 !important;
+}
+
+.dark main section .explore-place-title {
+  color: #FFF8E7 !important;
+}
+
+.dark main section [class~="bg-white"],
+.dark main section [class~="bg-cream"],
+.dark main section [class~="bg-cream/60"],
+.dark main section [class~="bg-cream/40"],
+.dark main section [class~="bg-white/85"],
+.dark main section [class~="bg-white/70"] {
+  background-color: #1E3A8A !important;
+}
+
+.dark .jattari334-intro-eyebrow,
+.dark .jattari334-intro-heading > span,
+.dark .mission-vision-heading-label,
+.dark .mission-vision-heading h2 span,
+.dark .mission-vision-eyebrow {
+  color: #F5C542 !important;
+}
+
+.dark .jattari334-intro-heading,
+.dark .jattari334-highlight-copy strong,
+.dark .mission-vision-heading h2,
+.dark .mission-vision-panel--mission .mission-vision-title {
+  color: #FFF8E7 !important;
+}
+
+.dark .jattari334-highlight-copy > span,
+.dark .mission-vision-panel--mission .mission-vision-copy {
+  color: #E8EDF7 !important;
+}
+
+.dark .jattari334-highlight-icon {
+  background: #1E3A8A;
+  color: #F5C542;
+}
+
+.dark .jattari334-highlight:hover .jattari334-highlight-icon {
+  background: #F5C542;
+  color: #0B1F4B;
+}
+
+.dark .jattari334-story-button {
+  background: #5B0F1A;
+  color: #FFF8E7;
+}
+
+.dark .jattari334-story-button:hover {
+  background: #800000;
+}
+
+.dark .mission-vision-panel--mission {
+  background: #142B5C;
+  color: #FFF8E7;
+}
+
+.dark .mission-vision-panel--vision {
+  background: #5B0F1A;
+  color: #FFF8E7;
+}
+
+.dark .mission-vision-panel--mission .mission-vision-highlights li {
+  border-color: rgba(245, 197, 66, 0.3);
+  background: rgba(255, 248, 231, 0.08);
+  color: #FFF8E7;
+}
+
+.dark .mission-vision-panel--mission .mission-vision-highlights li svg {
+  color: #F5C542;
+}
+
+.dark .mission-vision-panel--mission .mission-vision-medallion {
+  background: #F5C542;
+  color: #0B1F4B;
+}
+
+.dark .culture-story-label,
+.dark .culture-gallery-link {
+  color: #F5C542;
+}
+
+.dark .culture-turn-button {
+  border-color: rgba(245, 197, 66, 0.6);
+  background: #142B5C;
+  color: #F5C542;
+}
+
+.dark .history-timeline-today {
+  border: 1px solid rgba(245, 197, 66, 0.6);
+  background: #5B0F1A;
+  color: #FFF8E7;
+}
+
+.dark .history-timeline-place {
+  background: #5B0F1A;
+  color: #FFF8E7;
+}
+
+.dark .facts-panel {
+  border-color: rgba(245, 197, 66, 0.55);
+  background: #142B5C;
+  color: #FFF8E7;
+}
+
+.dark .facts-panel--pin {
+  background: #1E3A8A;
+}
+
+.dark .facts-panel--postal {
+  border-color: rgba(245, 197, 66, 0.65);
+  background: #5B0F1A;
+}
+
+.dark .facts-panel-heading {
+  color: #F5C542;
+}
+
+.dark .facts-digit-box {
+  background: #0B1F4B;
+  color: #FFF8E7;
+}
+
+.dark .facts-copy-button {
+  border-color: rgba(245, 197, 66, 0.65);
+  background: #5B0F1A;
+  color: #FFF8E7;
+}
+
+.dark .facts-language-chips li {
+  border-color: rgba(245, 197, 66, 0.65);
+  background: #5B0F1A;
+  color: #FFF8E7 !important;
+}
+
+.dark .facts-month-label {
+  color: #F5C542;
+}
+
+.dark .facts-distance-route {
+  color: #FFF8E7 !important;
+}
+
+.dark .facts-distance-number {
+  color: #F5C542 !important;
+}
+
+.dark .facts-distance-track {
+  background: #354D7A;
+}
+
+.dark .why-orbit-button {
+  color: #FFF8E7 !important;
+}
+
+.dark .why-orbit-button:hover,
+.dark .why-orbit-button[aria-selected="true"] {
+  color: #F5C542 !important;
+}
+
+.dark .why-orbit-number,
+.dark .why-orbit-icon {
+  color: #F5C542;
+}
+
+.dark main section .gallery-filter {
+  border-color: rgba(245, 197, 66, 0.45);
+  background: rgba(30, 58, 138, 0.7);
+  color: #FFF8E7;
+}
+
+.dark main section .gallery-filter-indicator {
+  background: #5B0F1A;
+}
+
+.dark main section .gallery-filter.is-active {
+  border-color: #F5C542;
+  color: #FFF8E7;
+}
+
+.dark .gallery-marquee-word {
+  color: #FFF8E7;
+}
+
+.dark .gallery-marquee-word span {
+  color: #F5C542;
+}
+
+.dark .mission-vision-panel--mission .mission-vision-number {
+  color: rgba(245, 197, 66, 0.16);
+}
+
+.dark .market-space-cta {
+  border-color: rgba(245, 197, 66, 0.45);
+  background-color: #5B0F1A;
+  background-image: url('/images/places/noida-airport-jewar.jpg');
+  color: #FFF8E7;
+}
+
+.dark .market-space-cta::before {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  background: rgba(91, 15, 26, 0.9);
+  content: '';
+}
+
+.dark .market-space-cta h2,
+.dark .market-space-cta > div > p:last-child {
+  color: #FFF8E7;
+}
+
+.dark .market-space-cta-eyebrow {
+  color: #F5C542;
+}
+
+.dark .market-space-cta-action {
+  border-color: #F5C542;
+  background: #F5C542;
+  color: #0B1F4B;
 }
 
 .gallery-section {

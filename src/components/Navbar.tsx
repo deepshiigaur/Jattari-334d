@@ -1,14 +1,14 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion';
-import { Menu, X, Compass, MapPin } from 'lucide-react';
+import { Menu, X, Compass, MapPin, Moon, Sun } from 'lucide-react';
 import { navItems } from '@/data/site';
 import { useTheme } from '@/hooks/useTheme';
 
 export function Navbar() {
   const [open, setOpen] = useState(false);
   const { pathname } = useLocation();
-  useTheme();
+  const { theme, toggle } = useTheme();
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 30, restDelta: 0.001 });
 
@@ -33,7 +33,7 @@ export function Navbar() {
       <header
         className="fixed inset-x-0 top-3 z-50 px-3"
       >
-        <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between rounded-full border border-gold-dark/50 bg-gold-gradient px-4 shadow-[0_12px_36px_rgba(11,31,75,0.22)] backdrop-blur-xl transition-all sm:h-20 sm:px-7">
+        <nav className="site-navbar mx-auto flex h-16 max-w-7xl items-center justify-between rounded-full border border-gold-dark/50 bg-gold-gradient px-4 shadow-[0_12px_36px_rgba(11,31,75,0.22)] backdrop-blur-xl transition-all sm:h-20 sm:px-7">
           <Link to="/" className="group flex items-center gap-2.5" aria-label="Jattari home">
             <span className="relative">
               <span className="absolute -inset-1 rounded-lg bg-gold/30 blur-md opacity-0 group-hover:opacity-100 transition" />
@@ -46,7 +46,7 @@ export function Navbar() {
               <li key={item.to}>
                 <NavLink
                   to={item.to}
-                  className="relative isolate rounded-full px-3 py-2 text-sm font-medium text-royal-deep transition-colors hover:bg-white/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-royal-deep"
+                  className="site-nav-link relative isolate rounded-full px-3 py-2 text-sm font-medium text-royal-deep transition-colors hover:bg-white/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-royal-deep"
                   end={item.to === '/'}
                 >
                   {({ isActive }) => (
@@ -54,7 +54,7 @@ export function Navbar() {
                       {isActive && (
                         <motion.span
                           layoutId="active-nav-indicator"
-                          className="absolute inset-0 -z-10 rounded-full border border-royal-deep/20 bg-white/35"
+                          className="site-nav-active absolute inset-0 -z-10 rounded-full border border-royal-deep/20 bg-white/35"
                           transition={{ type: 'spring', stiffness: 380, damping: 32 }}
                         />
                       )}
@@ -67,12 +67,22 @@ export function Navbar() {
           </ul>
 
           <div className="flex items-center gap-2 sm:gap-3">
-            <Link to="/explore" className="btn-maroon hidden !py-2.5 !px-5 text-sm xl:inline-flex">
+            <Link to="/explore" className="site-navbar-cta btn-maroon hidden !py-2.5 !px-5 text-sm xl:inline-flex">
               <Compass className="h-4 w-4" /> Explore Now
             </Link>
             <button
+              type="button"
+              onClick={toggle}
+              className="site-theme-toggle inline-flex h-10 w-10 items-center justify-center rounded-full border border-royal-deep/30 bg-white/25 text-royal-deep transition hover:bg-white/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-royal-deep"
+              aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
+              aria-pressed={theme === 'dark'}
+              title={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
+            >
+              {theme === 'light' ? <Moon className="h-5 w-5" /> : <Sun className="h-5 w-5" />}
+            </button>
+            <button
               onClick={() => setOpen((o) => !o)}
-              className="rounded-lg p-2 text-royal-deep xl:hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-royal-deep"
+              className="site-menu-toggle rounded-lg p-2 text-royal-deep xl:hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-royal-deep"
               aria-label="Toggle menu"
               aria-expanded={open}
             >

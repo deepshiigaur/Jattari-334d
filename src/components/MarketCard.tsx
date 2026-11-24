@@ -31,7 +31,10 @@ export function MarketCard({ market, imageAlt = market.name }: { market: Market;
             </span>
           )}
           <span className="flex items-center gap-1.5">
-            <MapPin className="h-4 w-4 text-gold" /> {market.distanceKm} km
+            <MapPin className="h-4 w-4 text-gold" />
+            {market.distanceKm === undefined
+              ? 'In Jattari'
+              : `${market.distanceApprox ? '~' : ''}${market.distanceKm} km`}
           </span>
           <span className="flex items-center gap-1.5"><Clock className="h-4 w-4 text-gold" /> {market.hours}</span>
         </div>

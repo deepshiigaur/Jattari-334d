@@ -62,6 +62,7 @@ function tabLabel(tab: MarketTab) {
 }
 
 function distanceLabel(market: Market) {
+  if (market.distanceKm === undefined) return 'In Jattari';
   return `${market.distanceApprox ? '~' : ''}${market.distanceKm} km${market.distanceApprox ? '*' : ''}`;
 }
 
@@ -103,7 +104,7 @@ function MarketDetailsPanel({ market, now }: { market: Market; now: Date }) {
             </span>
             <span className="market-meta-item">
               <MapPin aria-hidden="true" />
-              <span>{distanceLabel(market)} from Jattari</span>
+              <span>{market.distanceKm === undefined ? 'In Jattari' : `${distanceLabel(market)} from Jattari`}</span>
             </span>
             <span className="market-meta-item market-hours">
               <Clock3 aria-hidden="true" />
@@ -246,10 +247,11 @@ export default function MarketsMalls() {
       const priority = (market: Market) => {
         if (market.slug === 'noida-international-airport-jewar') return 0;
         if (market.slug === 'international-film-city') return 1;
-        return 2;
+        if (market.slug === 'patanjali-arogya-kendra') return 2;
+        return 3;
       };
       return priority(a) - priority(b) || (sort === 'distance'
-        ? a.distanceKm - b.distanceKm
+        ? (a.distanceKm ?? Number.POSITIVE_INFINITY) - (b.distanceKm ?? Number.POSITIVE_INFINITY)
         : (b.rating ?? -1) - (a.rating ?? -1));
     });
   }, [now, openOnly, sort, tab]);

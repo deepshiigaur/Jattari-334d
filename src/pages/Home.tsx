@@ -741,7 +741,9 @@ function ExploreHighlights() {
               <span className="image-kicker">{place.category}</span>
               <h3 className="font-display">{place.name}</h3>
               <p>{place.short}</p>
-              <span className="attraction-meta">{place.rating.toFixed(1)} ★</span>
+              {place.rating !== undefined && (
+                <span className="attraction-meta">{place.rating.toFixed(1)} ★</span>
+              )}
               <span className="editorial-link">Explore <ArrowRight className="h-4 w-4" /></span>
             </div>
           </Link>

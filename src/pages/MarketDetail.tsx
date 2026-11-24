@@ -53,7 +53,9 @@ export default function MarketDetail() {
             {availability.label}
           </span>
           <span className="flex items-center gap-1.5 text-sm text-cream/80">
-            <MapPin className="h-4 w-4 text-gold" /> {market.distanceApprox ? '~' : ''}{market.distanceKm} km{market.distanceApprox ? '*' : ''} from Jattari centre
+            <MapPin className="h-4 w-4 text-gold" /> {market.distanceKm === undefined
+              ? 'In Jattari'
+              : `${market.distanceApprox ? '~' : ''}${market.distanceKm} km${market.distanceApprox ? '*' : ''} from Jattari centre`}
           </span>
         </div>
       </PageBanner>

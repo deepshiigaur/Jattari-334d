@@ -9,7 +9,7 @@ export function PlaceCard({ place }: { place: Place }) {
       <Link to={`/explore/${place.slug}`} className="editorial-listing-link">
         <LazyImage
           src={place.image}
-          alt={place.name}
+          alt={place.imageAlt ?? place.name}
           aspect="aspect-[4/3]"
           className="editorial-listing-image"
           imgClassName="group-hover:scale-105"
@@ -22,7 +22,9 @@ export function PlaceCard({ place }: { place: Place }) {
           </h3>
           <p className="mt-2 max-w-2xl text-sm text-charcoal/70 dark:text-cream/70">{place.short}</p>
           <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-charcoal/65 dark:text-cream/65">
-            <span className="text-sm font-medium text-gold-dark dark:text-gold">{place.rating.toFixed(1)} ★</span>
+            {place.rating !== undefined && (
+              <span className="text-sm font-medium text-gold-dark dark:text-gold">{place.rating.toFixed(1)} ★</span>
+            )}
             <span className="flex items-center gap-1.5">
               <MapPin className="h-4 w-4 text-gold" /> {place.location}
             </span>

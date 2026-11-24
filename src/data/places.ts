@@ -5,7 +5,8 @@ export type PlaceCategory =
   | 'Nature'
   | 'Food'
   | 'Religious'
-  | 'Culture';
+  | 'Culture'
+  | 'Shopping';
 
 export interface Place {
   slug: string;
@@ -13,14 +14,18 @@ export interface Place {
   category: PlaceCategory;
   short: string;
   description: string;
-  rating: number;
+  rating?: number;
   image: string;
+  imageAlt?: string;
   gallery: string[];
   bestTime: string;
   timings: string;
   howToReach: string;
   nearby: string[];
   location: string;
+  phone?: string;
+  mapsUrl?: string;
+  storeUrl?: string;
 }
 
 export const places: Place[] = [
@@ -219,6 +224,26 @@ export const places: Place[] = [
     nearby: ['Chaat Galli', 'Heritage Walk Trail', 'Jattari Old Bazaar'],
     location: 'Central Jattari',
   },
+  {
+    slug: 'patanjali-arogya-kendra',
+    name: 'Patanjali Arogya Kendra',
+    category: 'Shopping',
+    short: "Jattari's Patanjali outlet for Ayurvedic, health, personal-care and food products.",
+    description:
+      'The Patanjali store locator lists this grocery outlet at Ground Floor, Usarah Road, Jattari. Its listed categories include natural personal care, Ayurvedic medicine, natural healthcare and natural food products. Call ahead or check the official listing for current stock and hours. The supplied storefront image is illustrative and is not a verified photo of this outlet.',
+    image: '/images/places/patanjali-hub-storefront.png',
+    imageAlt: 'Illustrative Patanjali Hub storefront; not a verified photo of the Jattari outlet.',
+    gallery: [],
+    bestTime: 'Check the official store listing for current hours and product availability.',
+    timings: 'Tuesday-Sunday, 9:00 AM-9:00 PM (as listed; confirm before visiting).',
+    howToReach: 'Ground Floor, Usarah Road, Jattari, Aligarh, Uttar Pradesh 202137.',
+    nearby: [],
+    location: 'Usarah Road, Jattari',
+    phone: '+91 97614 27569',
+    mapsUrl: 'https://maps.google.com/maps?cid=2524087129895421300',
+    storeUrl:
+      'https://patanjalistores.patanjaliayurved.org/patanjali-arogya-kendra-grocery-stores-jattari-aligarh-268499/Home?utm_source=locator&utm_medium=googleplaces',
+  },
 ];
 
 export const placeCategories: (PlaceCategory | 'All')[] = [
@@ -228,6 +253,7 @@ export const placeCategories: (PlaceCategory | 'All')[] = [
   'Food',
   'Religious',
   'Culture',
+  'Shopping',
 ];
 
 export const getPlace = (slug: string) => places.find((p) => p.slug === slug);

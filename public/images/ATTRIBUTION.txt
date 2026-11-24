@@ -105,3 +105,8 @@ Source: https://www.pexels.com/photo/worms-eye-view-of-airplane-flying-on-sky-14
 projects/city-bus-india.jpg
 “Orange Odisha government bus on city street” by Trishik Bose, Pexels license.
 Source: https://www.pexels.com/photo/orange-odisha-government-bus-on-city-street-35362812/
+
+Patanjali Hub illustrative storefront image
+
+places/patanjali-hub-storefront.png
+Provided by the user; illustrative image, not a verified photo of the Jattari outlet.

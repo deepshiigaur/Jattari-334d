@@ -6,6 +6,7 @@ import {
   Building2,
   Plane,
   Route,
+  ShoppingBag,
   Sun,
 } from 'lucide-react';
 import { Seo } from '@/components/Seo';
@@ -43,6 +44,8 @@ const regionalUpdates = [
       'Agastya Energy reports commissioning a 2.7 MW (3.38 MWp) solar project in Aligarh district under the PM-KUSUM programme.',
     source: 'Energetica India',
     href: 'https://www.energetica-india.net/news/agastya-energy-commissions-27-mw-solar-project-in-aligarh',
+    image: '/images/projects/rooftop-solar-india.jpg',
+    imageAlt: 'Illustrative rooftop solar panels in India, not the Kazimabad installation.',
   },
   {
     icon: Plane,
@@ -52,6 +55,19 @@ const regionalUpdates = [
       'The airport’s passenger site lists flight information and destinations across India. Routes and timings can change, so confirm details with your airline before travel.',
     source: 'Noida International Airport',
     href: 'https://www.niairport.in/en/passengers',
+    image: '/images/places/noida-airport-jewar.jpg',
+    imageAlt: 'Illustrative airport image, not Noida International Airport.',
+  },
+  {
+    icon: ShoppingBag,
+    label: 'JATTARI · LOCAL BUSINESS',
+    title: 'Patanjali Arogya Kendra in Jattari',
+    description:
+      'Google Maps lists a Patanjali Arogya Kendra on Usarah Road in Jattari. Check the listing for directions and current business details.',
+    source: 'Google Maps',
+    href: 'https://maps.google.com/maps?cid=2524087129895421300',
+    image: '/images/places/patanjali-hub-storefront.png',
+    imageAlt: 'Illustrative Patanjali Hub storefront; not a verified photo of the Jattari outlet.',
   },
 ];
 
@@ -282,13 +298,23 @@ export default function Projects() {
             subtitle="Sourced updates from Aligarh district and the wider region that may shape the area."
           />
           <div className="mt-10 grid gap-5 md:grid-cols-2">
-            {regionalUpdates.map(({ icon: Icon, label, title, description, source, href }) => (
+            {regionalUpdates.map(({ icon: Icon, label, title, description, source, href, image, imageAlt }) => (
               <Reveal key={title} className="h-full">
                 <article className="group flex h-full flex-col rounded-2xl border border-gold/30 bg-white p-6 shadow-card transition duration-300 hover:-translate-y-1 hover:border-gold dark:bg-royal-deep">
                   <div className="flex items-center gap-3">
-                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gold/15 text-maroon dark:text-gold">
-                      <Icon aria-hidden="true" className="h-5 w-5" />
-                    </span>
+                    {image ? (
+                      <img
+                        src={image}
+                        alt={imageAlt ?? title}
+                        className="h-11 w-11 shrink-0 rounded-full object-cover"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    ) : (
+                      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gold/15 text-maroon dark:text-gold">
+                        <Icon aria-hidden="true" className="h-5 w-5" />
+                      </span>
+                    )}
                     <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-royal-deep dark:text-gold">
                       {label}
                     </p>

@@ -93,14 +93,18 @@ export default function Explore() {
                         <div className="explore-inline-image">
                           <LazyImage
                             src={place.image}
-                            alt={`${place.name} — ${place.category}`}
+                            alt={place.imageAlt ?? `${place.name} — ${place.category}`}
                             aspect="aspect-[16/9]"
                           />
                         </div>
                         <p className="mt-2 max-w-2xl text-sm text-charcoal/65 dark:text-cream/65 sm:text-base">{place.short}</p>
                         <div className="mt-2 flex items-center gap-2 text-sm text-charcoal/65 dark:text-cream/65">
-                          <span className="text-gold">{place.rating.toFixed(1)} ★</span>
-                          <span aria-hidden="true">·</span>
+                          {place.rating !== undefined && (
+                            <>
+                              <span className="text-gold">{place.rating.toFixed(1)} ★</span>
+                              <span aria-hidden="true">·</span>
+                            </>
+                          )}
                           <span>{place.location}</span>
                         </div>
                         <span className="editorial-link mt-3">

@@ -30,7 +30,7 @@ export function PageBanner({
 
   return (
     <section ref={ref} className={`relative isolate flex min-h-[52vh] items-end overflow-hidden pt-24 ${className}`}>
-      <motion.div style={{ y }} className="absolute inset-0 -z-10 h-full w-full bg-gradient-to-br from-royal-deep via-royal to-maroon-deep">
+      <motion.div style={{ y }} className="absolute inset-0 -z-10 h-full w-full bg-gradient-to-br from-royal-deep via-royal to-maroon-deep dark:to-royal-deep">
         <motion.img
           layoutId={imageLayoutId}
           src={image || img('jattari-banner', 1600, 900)}
@@ -41,7 +41,7 @@ export function PageBanner({
           onError={(event) => { event.currentTarget.style.opacity = '0'; }}
         />
         <div className="absolute inset-0 bg-gradient-to-b from-royal-deep/80 via-royal-deep/70 to-royal-deep/95" />
-        <div className="absolute inset-0 bg-gradient-to-r from-maroon/40 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-maroon/40 to-transparent dark:from-royal/40" />
       </motion.div>
 
       <div className="container-x w-full pb-12 pt-16">

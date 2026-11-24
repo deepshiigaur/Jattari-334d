@@ -6,6 +6,8 @@ import {
   MapPin,
   Navigation,
   ArrowLeft,
+  ArrowUpRight,
+  Phone,
   Sparkles,
 } from 'lucide-react';
 import { Seo } from '@/components/Seo';
@@ -46,7 +48,9 @@ export default function PlaceDetail() {
         imageLayoutId={`place-image-${place.slug}`}
       >
         <div className="mt-5 flex flex-wrap items-center gap-4">
-          <span className="text-cream">{place.rating.toFixed(1)} ★</span>
+          <span className="text-cream">
+            {place.rating === undefined ? 'Not rated' : `${place.rating.toFixed(1)} ★`}
+          </span>
           <span className="editorial-kicker">{place.category}</span>
           <span className="flex items-center gap-1.5 text-sm text-cream/80">
             <MapPin className="h-4 w-4 text-gold" /> {place.location}
@@ -56,7 +60,13 @@ export default function PlaceDetail() {
 
       <section className="detail-split">
         <div className="detail-split-image">
-          <LazyImage src={place.image} alt={place.name} aspect="aspect-[16/10]" className="h-full" priority />
+          <LazyImage
+            src={place.image}
+            alt={place.imageAlt ?? place.name}
+            aspect="aspect-[16/10]"
+            className="h-full"
+            priority
+          />
         </div>
         <div className="detail-split-copy">
           <span className="detail-number">01</span>
@@ -81,7 +91,7 @@ export default function PlaceDetail() {
                   >
                     <LazyImage
                       src={g}
-                      alt={`${place.name} photo ${i + 1}`}
+                      alt={i === 0 && place.imageAlt ? place.imageAlt : `${place.name} photo ${i + 1}`}
                       aspect={i === 0 ? 'aspect-[16/10]' : 'aspect-square'}
                       imgClassName="group-hover:scale-110 transition duration-500"
                     />
@@ -124,30 +134,56 @@ export default function PlaceDetail() {
                       <p className="text-charcoal/70 dark:text-cream/70">{place.location}</p>
                     </div>
                   </li>
+                  {place.phone && (
+                    <li className="flex gap-3">
+                      <Phone className="mt-0.5 h-5 w-5 shrink-0 text-gold" />
+                      <div>
+                        <p className="font-semibold text-royal-deep dark:text-cream">Phone</p>
+                        <a
+                          href={`tel:${place.phone.replace(/\s/g, '')}`}
+                          className="text-charcoal/70 hover:text-maroon dark:text-cream/70 dark:hover:text-gold"
+                        >
+                          {place.phone}
+                        </a>
+                      </div>
+                    </li>
+                  )}
                 </ul>
                 <a
-                  href={`https://www.google.com/maps?q=${encodeURIComponent(place.location + ', Jattari, Aligarh')}`}
+                  href={place.mapsUrl ?? `https://www.google.com/maps?q=${encodeURIComponent(place.location + ', Jattari, Aligarh')}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn-gold mt-5 w-full !py-2.5"
                 >
                   <Navigation className="h-4 w-4" /> Get Directions
                 </a>
+                {place.storeUrl && (
+                  <a
+                    href={place.storeUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="editorial-link mt-4 w-full justify-center"
+                  >
+                    Official store listing <ArrowUpRight className="h-4 w-4" />
+                  </a>
+                )}
               </div>
             </Reveal>
 
-            <Reveal delay={0.2}>
-              <div className="detail-info mt-8 border-t border-gold/30 pt-6">
-                <h3 className="font-display text-lg font-bold text-royal-deep dark:text-cream">Nearby places</h3>
-                <ul className="mt-3 space-y-2">
-                  {place.nearby.map((n) => (
-                    <li key={n} className="flex items-center gap-2 text-sm text-charcoal/70 dark:text-cream/70">
-                      <Sparkles className="h-3.5 w-3.5 text-gold" /> {n}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </Reveal>
+            {place.nearby.length > 0 && (
+              <Reveal delay={0.2}>
+                <div className="detail-info mt-8 border-t border-gold/30 pt-6">
+                  <h3 className="font-display text-lg font-bold text-royal-deep dark:text-cream">Nearby places</h3>
+                  <ul className="mt-3 space-y-2">
+                    {place.nearby.map((n) => (
+                      <li key={n} className="flex items-center gap-2 text-sm text-charcoal/70 dark:text-cream/70">
+                        <Sparkles className="h-3.5 w-3.5 text-gold" /> {n}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </Reveal>
+            )}
           </aside>
         </div>
 
