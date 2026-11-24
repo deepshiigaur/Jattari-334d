@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
 import { Menu, X, Compass, MapPin, Moon, Sun } from 'lucide-react';
 import { navItems } from '@/data/site';
 import { useTheme } from '@/hooks/useTheme';
@@ -9,8 +9,6 @@ export function Navbar() {
   const [open, setOpen] = useState(false);
   const { pathname } = useLocation();
   const { theme, toggle } = useTheme();
-  const { scrollYProgress } = useScroll();
-  const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 30, restDelta: 0.001 });
 
   useEffect(() => {
     setOpen(false);
@@ -25,11 +23,6 @@ export function Navbar() {
 
   return (
     <>
-      <motion.div
-        style={{ scaleX: progress }}
-        className="fixed left-0 top-0 z-[60] h-1 w-full origin-left bg-gold-gradient"
-      />
-
       <header
         className="fixed inset-x-0 top-3 z-50 px-3"
       >

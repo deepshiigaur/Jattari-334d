@@ -1,6 +1,4 @@
 import { Link } from 'react-router-dom';
-import { useEffect, useState } from 'react';
-import { motion, useScroll } from 'framer-motion';
 import {
   Facebook,
   Twitter,
@@ -8,7 +6,6 @@ import {
   Youtube,
   MapPin,
   Mail,
-  ArrowUp,
   Link2,
 } from 'lucide-react';
 import { navItems, siteConfig } from '@/data/site';
@@ -121,53 +118,6 @@ export function Footer() {
         </div>
       </div>
 
-      <BackToTop />
     </footer>
-  );
-}
-
-function BackToTop() {
-  const [visible, setVisible] = useState(false);
-  const { scrollYProgress } = useScroll();
-
-  useEffect(() => {
-    const updateVisibility = () => {
-      const remainingScroll = document.documentElement.scrollHeight - window.innerHeight - window.scrollY;
-      setVisible(window.scrollY > 400 && remainingScroll > 72);
-    };
-    updateVisibility();
-    window.addEventListener('scroll', updateVisibility, { passive: true });
-    window.addEventListener('resize', updateVisibility);
-    return () => {
-      window.removeEventListener('scroll', updateVisibility);
-      window.removeEventListener('resize', updateVisibility);
-    };
-  }, []);
-
-  return (
-    <motion.button
-      onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-      initial={false}
-      animate={{ opacity: visible ? 1 : 0, scale: visible ? 1 : 0.85 }}
-      className="back-to-top"
-      disabled={!visible}
-      aria-label="Back to top"
-    >
-      <svg className="absolute inset-0 h-full w-full -rotate-90" viewBox="0 0 44 44" aria-hidden="true">
-        <circle cx="22" cy="22" r="20" fill="none" stroke="rgba(11,31,75,0.2)" strokeWidth="2" />
-        <motion.circle
-          cx="22"
-          cy="22"
-          r="20"
-          fill="none"
-          stroke="#0B1F4B"
-          strokeWidth="2"
-          strokeDasharray="1"
-          pathLength="1"
-          style={{ pathLength: scrollYProgress }}
-        />
-      </svg>
-      <ArrowUp className="relative h-5 w-5" />
-    </motion.button>
   );
 }

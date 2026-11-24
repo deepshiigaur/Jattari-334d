@@ -49,18 +49,11 @@
   ::selection {
     @apply bg-gold/30 text-royal-deep;
   }
-  ::-webkit-scrollbar {
-    width: 10px;
-    height: 10px;
+  html {
+    scrollbar-width: none;
   }
-  ::-webkit-scrollbar-track {
-    @apply bg-royal-deep/10;
-  }
-  ::-webkit-scrollbar-thumb {
-    @apply bg-gold/60 rounded-full;
-  }
-  .dark ::-webkit-scrollbar-track {
-    @apply bg-royal-deep;
+  html::-webkit-scrollbar {
+    display: none;
   }
 }
 
@@ -2007,10 +2000,6 @@
   .story-reduced .story-scroll-progress {
     display: none;
   }
-  .back-to-top {
-    @apply fixed bottom-6 right-6 z-[50] flex h-11 w-11 items-center justify-center rounded-full bg-gold text-royal-deep;
-    box-shadow: 0 7px 22px rgba(11, 31, 75, 0.18);
-  }
   main > section:last-child {
     padding-bottom: max(5rem, calc(5rem + env(safe-area-inset-bottom)));
   }
@@ -2260,6 +2249,14 @@
 .dark main section [class*="text-charcoal"],
 .dark main section [class*="text-royal-deep"]:not(.btn-gold):not(.btn-maroon) {
   color: #FFF8E7 !important;
+}
+
+.dark main section #why-medallion-content h3 {
+  color: #0B1F4B !important;
+}
+
+.dark main section #why-medallion-content p {
+  color: rgba(11, 31, 75, 0.78) !important;
 }
 
 .dark main section a:hover:not(.btn-gold):not(.btn-maroon) {

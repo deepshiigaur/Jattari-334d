@@ -1023,7 +1023,7 @@ function WhyJattari() {
                 <h3 className="font-display text-2xl font-semibold text-royal-deep sm:text-3xl">
                   {activeReason.title}
                 </h3>
-                <p className="mt-3 text-sm leading-relaxed text-charcoal/75 sm:text-base">
+                <p className="mt-3 text-sm leading-relaxed text-charcoal/75 dark:text-royal-deep/75 sm:text-base">
                   {activeReason.text}
                 </p>
                 <Link to="/explore" className="why-medallion-link">
