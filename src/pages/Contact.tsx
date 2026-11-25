@@ -3,10 +3,54 @@ import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import { Seo } from '@/components/Seo';
 import { PageBanner } from '@/components/PageBanner';
+import { LazyImage } from '@/components/LazyImage';
 import { SectionHeading } from '@/components/ui';
 import { faqs } from '@/data/faq';
 import { img } from '@/data/images';
 import { usePrefersReducedMotion } from '@/hooks/useReducedMotion';
+
+const glimpses = [
+  {
+    title: 'Jattari Fort',
+    image: '/images/gallery/jattari-fort.jpg',
+    alt: 'Illustrative view of weathered stone fort walls.',
+  },
+  {
+    title: 'Temple Courtyard',
+    image: '/images/gallery/balaji-mandir.jpg',
+    alt: 'Illustrative view of a Hanuman shrine and temple courtyard.',
+  },
+  {
+    title: 'Local Food',
+    image: '/images/gallery/chaat-galli.jpg',
+    alt: 'Street-food vendor preparing Indian chaat.',
+  },
+  {
+    title: 'Noida International Airport, Jewar',
+    image: '/images/places/noida-airport-jewar.jpg',
+    alt: 'Illustrative airport terminal image; not a photo of Noida International Airport.',
+  },
+  {
+    title: 'Patanjali Arogya Kendra',
+    image: '/images/places/patanjali-hub-storefront.png',
+    alt: 'Illustrative Patanjali storefront; not a verified photo of the Jattari outlet.',
+  },
+  {
+    title: 'International Film City',
+    image: '/images/places/film-city.jpg',
+    alt: 'Illustrative film production location; not official Film City photography.',
+  },
+  {
+    title: 'Wetland Landscape',
+    image: '/images/gallery/wetland-sunrise.jpg',
+    alt: 'Illustrative wetland scene at sunrise.',
+  },
+  {
+    title: 'Sunday Bazaar',
+    image: '/images/gallery/sunday-bazaar-stalls.jpg',
+    alt: 'Illustrative scene of a shaded Indian produce bazaar.',
+  },
+];
 
 export default function Contact() {
   const reducedMotion = usePrefersReducedMotion();
@@ -85,6 +129,29 @@ export default function Contact() {
               </motion.div>
             </div>
           </div>
+        </div>
+      </section>
+      <section aria-labelledby="jattari-glimpses-heading" className="py-16 sm:py-20">
+        <div className="container-x">
+          <SectionHeading
+            eyebrow="Photo gallery"
+            title={<>Glimpses of <span className="gold-text">Jattari</span></>}
+            titleId="jattari-glimpses-heading"
+          />
+          <div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+            {glimpses.map((glimpse) => (
+              <figure key={glimpse.title} className="group overflow-hidden rounded-lg">
+                <LazyImage
+                  src={glimpse.image}
+                  alt={glimpse.alt}
+                  aspect="aspect-square sm:aspect-[4/3]"
+                  imgClassName="transition-transform duration-500 group-hover:scale-105"
+                />
+                <figcaption className="sr-only">{glimpse.title}</figcaption>
+              </figure>
+            ))}
+          </div>
+          
         </div>
       </section>
     </>
