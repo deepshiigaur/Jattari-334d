@@ -5,7 +5,7 @@ import { usePrefersReducedMotion } from '@/hooks/useReducedMotion';
 const items = [
   ...places.slice(0, 6).map((p) => p.name),
   ...markets.slice(0, 5).map((m) => m.name),
-  'Jattari 334',
+  'Jattari 334d',
   'Heritage Walk',
   'Chaat Galli',
   'Marigold Gardens',

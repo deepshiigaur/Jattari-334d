@@ -169,7 +169,7 @@ function Hero() {
             className="mt-6 max-w-xl text-lg text-cream/85"
           >
             A living town in the doab plains — where 14th-century fort ruins, bustling bazaars,
-            sacred temples and a community-driven revival meet. Explore Jattari 334.
+            sacred temples and a community-driven revival meet. Explore Jattari 334d.
           </motion.p>
 
           <HeroSearch />
@@ -701,8 +701,8 @@ function AboutTeaser() {
             onMouseMove={onCtaMouseMove}
             onMouseLeave={resetCtaMagnet}
           >
-            <Link to="/jattari-334" className="btn-maroon about-story-link">
-              Read about Jattari 334 <ArrowRight className="h-4 w-4" />
+            <Link to="/jattari-334d" className="btn-maroon about-story-link">
+              Read about Jattari 334d <ArrowRight className="h-4 w-4" />
             </Link>
           </motion.div>
         </div>

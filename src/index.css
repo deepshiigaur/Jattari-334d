@@ -915,7 +915,7 @@
   .about-story-link:focus-visible::after {
     transform: translateX(130%);
   }
-  .jattari334-intro {
+  .jattari334d-intro {
     display: grid;
     grid-template-columns: minmax(0, 46fr) minmax(0, 54fr);
     gap: clamp(16px, 2.5vw, 36px);
@@ -924,14 +924,14 @@
     scroll-margin-top: 6rem;
     background: #fff8e7;
   }
-  .jattari334-intro-photo {
+  .jattari334d-intro-photo {
     @apply relative overflow-hidden;
     min-width: 0;
     min-height: 560px;
     background: linear-gradient(135deg, #0b1f4b, #1e3a8a 55%, #5b0f1a);
     border-radius: 0 160px 0 0;
   }
-  .jattari334-intro-photo::after {
+  .jattari334d-intro-photo::after {
     content: '';
     position: absolute;
     z-index: 2;
@@ -942,15 +942,15 @@
     pointer-events: none;
     background: linear-gradient(to top, rgba(11, 31, 75, 0.7), transparent);
   }
-  .jattari334-intro-skeleton {
+  .jattari334d-intro-skeleton {
     @apply absolute inset-0;
     background: linear-gradient(135deg, #0b1f4b, #1e3a8a 55%, #5b0f1a);
     transition: opacity 650ms ease;
   }
-  .jattari334-intro.is-loaded .jattari334-intro-skeleton {
+  .jattari334d-intro.is-loaded .jattari334d-intro-skeleton {
     opacity: 0;
   }
-  .jattari334-intro-image {
+  .jattari334d-intro-image {
     @apply absolute inset-0 h-full w-full object-cover;
     z-index: 1;
     object-position: center 45%;
@@ -958,35 +958,35 @@
     filter: blur(8px);
     transition: opacity 650ms ease, filter 650ms ease;
   }
-  .jattari334-intro-image.is-loaded {
+  .jattari334d-intro-image.is-loaded {
     opacity: 1;
     filter: blur(0);
   }
-  .jattari334-intro-image.is-failed {
+  .jattari334d-intro-image.is-failed {
     opacity: 0;
   }
-  .jattari334-intro-copy {
+  .jattari334d-intro-copy {
     @apply flex items-center;
     min-width: 0;
     padding: 56px clamp(56px, 5.55vw, 80px) 80px;
   }
-  .jattari334-intro-content {
+  .jattari334d-intro-content {
     width: 100%;
     max-width: 560px;
     margin-inline: auto;
   }
-  .jattari334-intro-eyebrow {
+  .jattari334d-intro-eyebrow {
     @apply flex items-center gap-3 text-xs font-medium uppercase;
     color: #8c6500;
     letter-spacing: 0.16em;
   }
-  .jattari334-intro-eyebrow > span:first-child {
+  .jattari334d-intro-eyebrow > span:first-child {
     width: 28px;
     height: 1px;
     flex: 0 0 auto;
     background: #d4af37;
   }
-  .jattari334-intro-heading {
+  .jattari334d-intro-heading {
     margin-top: 1rem;
     color: #0b1f4b;
     font-family: "Playfair Display", serif;
@@ -994,28 +994,28 @@
     font-weight: 700;
     line-height: 1.15;
   }
-  .jattari334-intro-heading > span {
+  .jattari334d-intro-heading > span {
     color: #8c6500;
   }
-  .jattari334-intro-lead {
+  .jattari334d-intro-lead {
     max-width: 52ch;
     margin-top: 1rem;
     color: #4b5563;
     font-size: 1rem;
     line-height: 1.7;
   }
-  .jattari334-highlights {
+  .jattari334d-highlights {
     margin: 1.25rem 0 0;
     padding: 0;
     list-style: none;
   }
-  .jattari334-highlight {
+  .jattari334d-highlight {
     @apply flex items-center gap-3.5;
     min-width: 0;
     padding: 0.8rem 0;
     border-top: 1px solid #e5d5a8;
   }
-  .jattari334-highlight-icon {
+  .jattari334d-highlight-icon {
     @apply flex shrink-0 items-center justify-center rounded-full;
     width: 40px;
     height: 40px;
@@ -1023,52 +1023,52 @@
     color: #5b0f1a;
     transition: background-color 300ms ease, color 300ms ease;
   }
-  .jattari334-highlight:hover .jattari334-highlight-icon {
+  .jattari334d-highlight:hover .jattari334d-highlight-icon {
     background: #5b0f1a;
     color: #f5c542;
   }
-  .jattari334-highlight-copy {
+  .jattari334d-highlight-copy {
     @apply flex min-w-0 flex-col;
     gap: 0.15rem;
   }
-  .jattari334-highlight-copy strong {
+  .jattari334d-highlight-copy strong {
     color: #0b1f4b;
     font-size: 0.9375rem;
     font-weight: 700;
   }
-  .jattari334-highlight-copy > span {
+  .jattari334d-highlight-copy > span {
     color: #4b5563;
     font-size: 0.875rem;
     line-height: 1.45;
   }
-  .jattari334-story-control {
+  .jattari334d-story-control {
     margin-top: 1.25rem;
   }
-  .jattari334-story-button {
+  .jattari334d-story-button {
     @apply inline-flex items-center justify-center gap-2 rounded-lg px-5 font-semibold;
     min-height: 44px;
     background: #800000;
     color: #fff8e7;
     transition: background-color 180ms ease, transform 180ms ease;
   }
-  .jattari334-story-button:hover {
+  .jattari334d-story-button:hover {
     background: #5b0f1a;
     transform: translateY(-2px);
   }
-  .jattari334-story-button:focus-visible {
+  .jattari334d-story-button:focus-visible {
     outline: 3px solid #8c6500;
     outline-offset: 3px;
   }
-  .jattari334-story-button svg {
+  .jattari334d-story-button svg {
     transition: transform 180ms ease;
   }
-  .jattari334-story-button:hover svg {
+  .jattari334d-story-button:hover svg {
     transform: translateX(4px);
   }
-  .jattari334-full-story {
+  .jattari334d-full-story {
     overflow: hidden;
   }
-  .jattari334-full-story p {
+  .jattari334d-full-story p {
     margin: 0;
     padding-top: 1rem;
     border-top: 1px solid #e5d5a8;
@@ -2299,42 +2299,42 @@
   background-color: #1E3A8A !important;
 }
 
-.dark .jattari334-intro-eyebrow,
-.dark .jattari334-intro-heading > span,
+.dark .jattari334d-intro-eyebrow,
+.dark .jattari334d-intro-heading > span,
 .dark .mission-vision-heading-label,
 .dark .mission-vision-heading h2 span,
 .dark .mission-vision-eyebrow {
   color: #F5C542 !important;
 }
 
-.dark .jattari334-intro-heading,
-.dark .jattari334-highlight-copy strong,
+.dark .jattari334d-intro-heading,
+.dark .jattari334d-highlight-copy strong,
 .dark .mission-vision-heading h2,
 .dark .mission-vision-panel--mission .mission-vision-title {
   color: #FFF8E7 !important;
 }
 
-.dark .jattari334-highlight-copy > span,
+.dark .jattari334d-highlight-copy > span,
 .dark .mission-vision-panel--mission .mission-vision-copy {
   color: #E8EDF7 !important;
 }
 
-.dark .jattari334-highlight-icon {
+.dark .jattari334d-highlight-icon {
   background: #1E3A8A;
   color: #F5C542;
 }
 
-.dark .jattari334-highlight:hover .jattari334-highlight-icon {
+.dark .jattari334d-highlight:hover .jattari334d-highlight-icon {
   background: #F5C542;
   color: #0B1F4B;
 }
 
-.dark .jattari334-story-button {
+.dark .jattari334d-story-button {
   background: #5B0F1A;
   color: #FFF8E7;
 }
 
-.dark .jattari334-story-button:hover {
+.dark .jattari334d-story-button:hover {
   background: #800000;
 }
 
@@ -3308,7 +3308,7 @@
   }
 }
 
-.jattari334-intro-caption {
+.jattari334d-intro-caption {
   @apply absolute bottom-5 left-6 z-[3] inline-flex items-center gap-2 text-xs font-medium;
   color: #fff8e7;
 }
@@ -3344,41 +3344,41 @@
 }
 
 @media (min-width: 768px) and (max-width: 1023px) {
-  .jattari334-intro {
+  .jattari334d-intro {
     grid-template-columns: minmax(0, 42fr) minmax(0, 58fr);
   }
-  .jattari334-intro-photo {
+  .jattari334d-intro-photo {
     border-top-right-radius: 96px;
   }
-  .jattari334-intro-copy {
+  .jattari334d-intro-copy {
     padding: 40px 40px 80px;
   }
-  .jattari334-intro-heading {
+  .jattari334d-intro-heading {
     font-size: 2rem;
   }
 }
 
 @media (max-width: 767px) {
-  .jattari334-intro {
+  .jattari334d-intro {
     grid-template-columns: minmax(0, 1fr);
     min-height: 0;
     gap: 16px;
   }
-  .jattari334-intro-photo {
+  .jattari334d-intro-photo {
     height: clamp(260px, 74vw, 300px);
     min-height: 0;
     border-radius: 0 0 96px 0;
   }
-  .jattari334-intro-copy {
+  .jattari334d-intro-copy {
     padding: 32px 24px 88px;
   }
-  .jattari334-intro-heading {
+  .jattari334d-intro-heading {
     font-size: clamp(2rem, 8vw, 2.5rem);
   }
-  .jattari334-story-button {
+  .jattari334d-story-button {
     width: 100%;
   }
-  .jattari334-intro-caption {
+  .jattari334d-intro-caption {
     left: 20px;
   }
   .history-timeline-section {
@@ -3438,14 +3438,14 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .jattari334-intro-image,
-  .jattari334-intro-skeleton,
-  .jattari334-highlight-icon,
-  .jattari334-story-button,
-  .jattari334-story-button svg {
+  .jattari334d-intro-image,
+  .jattari334d-intro-skeleton,
+  .jattari334d-highlight-icon,
+  .jattari334d-story-button,
+  .jattari334d-story-button svg {
     transition: none !important;
   }
-  .jattari334-story-button:hover {
+  .jattari334d-story-button:hover {
     transform: none;
   }
   .history-timeline-photo-skeleton,

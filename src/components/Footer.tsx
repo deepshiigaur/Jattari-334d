@@ -6,7 +6,6 @@ import {
   Youtube,
   MapPin,
   Mail,
-  Link2,
 } from 'lucide-react';
 import { navItems, siteConfig } from '@/data/site';
 
@@ -26,7 +25,7 @@ export function Footer() {
           </div>
           <p className="mt-4 text-sm leading-relaxed text-cream/70">
             A living town in the doab plains of Uttar Pradesh — where centuries-old heritage,
-            bustling markets and a community-driven revival meet. Discover the heart of Jattari 334.
+            bustling markets and a community-driven revival meet. Discover the heart of Jattari 334d.
           </p>
           <div className="mt-5 flex gap-3">
             {[
@@ -62,11 +61,6 @@ export function Footer() {
                 </Link>
               </li>
             ))}
-            <li>
-              <Link to="/sitemap" className="text-sm text-cream/70 transition hover:text-gold inline-block">
-                Sitemap
-              </Link>
-            </li>
           </ul>
         </div>
 
@@ -112,9 +106,6 @@ export function Footer() {
       <div className="border-t border-gold/15">
         <div className="container-x flex flex-col items-center justify-between gap-3 py-5 text-sm text-cream/60 sm:flex-row">
           <p>© {new Date().getFullYear()} Jattari Town & Community Portal. All rights reserved.</p>
-          <Link to="/sitemap" className="flex items-center gap-1.5 hover:text-gold transition">
-            <Link2 className="h-4 w-4" /> Sitemap
-          </Link>
         </div>
       </div>
 

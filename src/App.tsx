@@ -3,7 +3,7 @@ import { Layout } from '@/components/Layout';
 import { Splash } from '@/components/Splash';
 import { ToastProvider } from '@/hooks/useToast';
 import Home from '@/pages/Home';
-import Jattari334 from '@/pages/Jattari334';
+import Jattari334d from '@/pages/Jattari334d';
 import Explore from '@/pages/Explore';
 import PlaceDetail from '@/pages/PlaceDetail';
 import MarketsMalls from '@/pages/MarketsMalls';
@@ -21,7 +21,7 @@ export default function App() {
       <Layout>
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/jattari-334" element={<Jattari334 />} />
+          <Route path="/jattari-334d" element={<Jattari334d />} />
           <Route path="/explore" element={<Explore />} />
           <Route path="/explore/:slug" element={<PlaceDetail />} />
           <Route path="/markets-malls" element={<MarketsMalls />} />

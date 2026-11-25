@@ -1,6 +1,6 @@
 const localImageBySeed: [string, string][] = [
-  ['jattari-334-banner', '/images/gallery/jattari-fort.jpg'],
-  ['jattari:334- banner', '/images/gallery/jattari-fort.jpg'],
+  ['jattari-334d-banner', '/images/gallery/jattari-fort.jpg'],
+  ['jattari:334d- banner', '/images/gallery/jattari-fort.jpg'],
   ['explore-banner', '/images/gallery/old-quarter-lanes.jpg'],
   ['contact-banner', '/images/gallery/chaat-galli.jpg'],
   ['sitemap-banner', '/images/gallery/central-mall-atrium.jpg'],

@@ -13,7 +13,7 @@ import { img } from '@/data/images';
 export default function Sitemap() {
   const mainRoutes = [
     { label: 'Home', to: '/', desc: 'The heart of Jattari — overview, attractions and projects.' },
-    { label: 'Jattari 334 (About)', to: '/jattari-334', desc: 'History, mission, culture, key facts and community leaders.' },
+    { label: 'Jattari 334d (About)', to: '/jattari-334d', desc: 'History, mission, culture, key facts and community leaders.' },
     { label: 'Explore Jattari', to: '/explore', desc: 'Heritage, nature, food, religious and cultural attractions.' },
     { label: 'Markets & Malls', to: '/markets-malls', desc: 'Markets, malls and supermarkets near Jattari.' },
     { label: 'Featured Projects', to: '/projects', desc: 'Infrastructure, sustainability and community projects.' },

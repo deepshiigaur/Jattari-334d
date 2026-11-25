@@ -63,19 +63,19 @@ const cultureBowlPositionClasses = [
   'culture-bowl-option--2',
 ] as const;
 
-export default function Jattari334() {
+export default function Jattari334d() {
   return (
     <>
       <Seo
-        title="Jattari 334 — About the Town"
-        description="What is Jattari 334? History, mission, culture, key facts and community leaders of Jattari town in Aligarh, Uttar Pradesh."
-        path="/jattari-334"
+        title="Jattari 334d — About the Town"
+        description="What is Jattari 334d? History, mission, culture, key facts and community leaders of Jattari town in Aligarh, Uttar Pradesh."
+        path="/jattari-334d"
       />
       <PageBanner
-        title={<>Jattari <span className="shimmer-text">334</span></>}
+        title={<>Jattari <span className="shimmer-text">334d</span></>}
         subtitle="The story, mission and people of a doab-plains town with 700 years of heritage — and a community writing its next chapter."
-        crumbs={[{ label: 'Jattari 334' }]}
-        image={img('jattari-334-banner', 1600, 900)}
+        crumbs={[{ label: 'Jattari 334d' }]}
+        image={img('jattari-334d-banner', 1600, 900)}
       />
 
       <Intro />
@@ -112,25 +112,25 @@ function Intro() {
     {
       icon: Mail,
       title: 'A name from the post',
-      description: '334 is the sub-office code, now a badge of local pride.',
+      description: '334d is the sub-office code, now a badge of local pride.',
     },
   ];
 
   return (
     <section
       ref={sectionRef}
-      className={`jattari334-intro ${imageLoaded ? 'is-loaded' : ''}`}
-      aria-labelledby="what-is-jattari-334-heading"
+      className={`jattari334d-intro ${imageLoaded ? 'is-loaded' : ''}`}
+      aria-labelledby="what-is-jattari-334d-heading"
     >
       <motion.div
-        className="jattari334-intro-photo"
+        className="jattari334d-intro-photo"
         initial={reducedMotion ? false : { clipPath: 'inset(0 100% 0 0)' }}
         animate={{
           clipPath: hasEntered ? 'inset(0 0 0 0)' : 'inset(0 100% 0 0)',
         }}
         transition={{ duration: reducedMotion ? 0 : 1.1, ease: [0.2, 0.8, 0.2, 1] }}
       >
-        <div className="jattari334-intro-skeleton" aria-hidden="true" />
+        <div className="jattari334d-intro-skeleton" aria-hidden="true" />
         <motion.img
           src="/images/jattari-fort.jpg"
           alt="Ruined stone wall and pointed arch of the Jattari fort"
@@ -138,13 +138,13 @@ function Intro() {
           decoding="async"
           onLoad={() => setImageLoaded(true)}
           onError={() => setImageFailed(true)}
-          className={`jattari334-intro-image ${imageLoaded ? 'is-loaded' : ''} ${imageFailed ? 'is-failed' : ''}`}
+          className={`jattari334d-intro-image ${imageLoaded ? 'is-loaded' : ''} ${imageFailed ? 'is-failed' : ''}`}
           initial={reducedMotion ? false : { scale: 1.15 }}
           animate={{ scale: hasEntered ? 1 : reducedMotion ? 1 : 1.15 }}
           transition={{ duration: reducedMotion ? 0 : 1.8, ease: [0.2, 0.8, 0.2, 1] }}
         />
         <motion.div
-          className="jattari334-intro-caption"
+          className="jattari334d-intro-caption"
           initial={reducedMotion ? false : { opacity: 0 }}
           animate={{ opacity: hasEntered ? 1 : 0 }}
           transition={{ duration: reducedMotion ? 0 : 0.45, delay: reducedMotion ? 0 : 1.1 }}
@@ -154,10 +154,10 @@ function Intro() {
         </motion.div>
       </motion.div>
 
-      <div className="jattari334-intro-copy">
-        <div className="jattari334-intro-content">
+      <div className="jattari334d-intro-copy">
+        <div className="jattari334d-intro-content">
           <motion.div
-            className="jattari334-intro-eyebrow"
+            className="jattari334d-intro-eyebrow"
             initial={reducedMotion ? false : { opacity: 0, y: 18 }}
             animate={{ opacity: hasEntered ? 1 : 0, y: hasEntered ? 0 : 18 }}
             transition={{ duration: reducedMotion ? 0 : 0.45, delay: reducedMotion ? 0 : 0.08 }}
@@ -167,30 +167,29 @@ function Intro() {
           </motion.div>
 
           <motion.h2
-            id="what-is-jattari-334-heading"
-            className="jattari334-intro-heading"
+            id="what-is-jattari-334d-heading"
+            className="jattari334d-intro-heading"
             initial={reducedMotion ? false : { opacity: 0, y: 18 }}
             animate={{ opacity: hasEntered ? 1 : 0, y: hasEntered ? 0 : 18 }}
             transition={{ duration: reducedMotion ? 0 : 0.45, delay: reducedMotion ? 0 : 0.17 }}
           >
-            What is <span>Jattari 334</span>?
+            What is <span>Jattari 334d</span>?
           </motion.h2>
 
           <motion.p
-            className="jattari334-intro-lead"
+            className="jattari334d-intro-lead"
             initial={reducedMotion ? false : { opacity: 0, y: 18 }}
             animate={{ opacity: hasEntered ? 1 : 0, y: hasEntered ? 0 : 18 }}
             transition={{ duration: reducedMotion ? 0 : 0.45, delay: reducedMotion ? 0 : 0.26 }}
           >
-            A town in Aligarh district, Uttar Pradesh, that grew around a stone fort and carries a postal
-            code in its name.
+            Jattari 334D refers to the town of Jattari situated along National Highway 334D (NH-334D), also known as the Aligarh–Palwal Highway, in the Aligarh district of Uttar Pradesh, India.
           </motion.p>
 
-          <ul className="jattari334-highlights" aria-label="Jattari highlights">
+          <ul className="jattari334d-highlights" aria-label="Jattari highlights">
             {highlights.map(({ icon: Icon, title, description }, index) => (
               <motion.li
                 key={title}
-                className="jattari334-highlight"
+                className="jattari334d-highlight"
                 initial={reducedMotion ? false : { opacity: 0, y: 18 }}
                 animate={{ opacity: hasEntered ? 1 : 0, y: hasEntered ? 0 : 18 }}
                 transition={{
@@ -198,10 +197,10 @@ function Intro() {
                   delay: reducedMotion ? 0 : 0.35 + index * 0.09,
                 }}
               >
-                <span className="jattari334-highlight-icon">
+                <span className="jattari334d-highlight-icon">
                   <Icon className="h-5 w-5" aria-hidden="true" />
                 </span>
-                <span className="jattari334-highlight-copy">
+                <span className="jattari334d-highlight-copy">
                   <strong>{title}</strong>
                   <span>{description}</span>
                 </span>
@@ -210,30 +209,30 @@ function Intro() {
           </ul>
 
           <motion.div
-            className="jattari334-story-control"
+            className="jattari334d-story-control"
             initial={reducedMotion ? false : { opacity: 0, y: 18 }}
             animate={{ opacity: hasEntered ? 1 : 0, y: hasEntered ? 0 : 18 }}
             transition={{ duration: reducedMotion ? 0 : 0.45, delay: reducedMotion ? 0 : 0.65 }}
           >
             <button
               type="button"
-              className="jattari334-story-button"
+              className="jattari334d-story-button"
               aria-expanded={storyExpanded}
-              aria-controls="jattari-334-full-story"
+              aria-controls="jattari-334d-full-story"
               onClick={() => setStoryExpanded((expanded) => !expanded)}
             >
               <span>{storyExpanded ? 'Hide the full story' : 'Read the full story'}</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </button>
             <div
-              id="jattari-334-full-story"
-              className="jattari334-full-story"
+              id="jattari-334d-full-story"
+              className="jattari334d-full-story"
               aria-hidden={!storyExpanded}
             >
               <AnimatePresence initial={false}>
                 {storyExpanded && (
                   <motion.div
-                    key="jattari-334-full-story"
+                    key="jattari-334d-full-story"
                     initial={{ height: 0, opacity: 0 }}
                     animate={{ height: 'auto', opacity: 1 }}
                     exit={{ height: 0, opacity: 0 }}
@@ -243,9 +242,9 @@ function Intro() {
                       Jattari is a town in Aligarh district of western Uttar Pradesh, lying in the fertile
                       doab plains between the Ganga and the Yamuna. Local tradition traces its founding to
                       Jat clans who settled here in the medieval period and built a stone fort around which
-                      the village grew. The "334" in its name comes from the postal sub-office code assigned
+                      the village grew. The "334d" in its name comes from the postal sub-office code assigned
                       to Jattari under the Aligarh postal division. Over the decades, residents adopted
-                      "Jattari 334" as a badge of local pride, a shorthand for the town&apos;s distinct
+                      "Jattari 334d" as a badge of local pride, a shorthand for the town&apos;s distinct
                       identity in a region of villages.
                     </p>
                   </motion.div>

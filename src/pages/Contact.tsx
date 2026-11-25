@@ -2,8 +2,10 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import { Seo } from '@/components/Seo';
+import { PageBanner } from '@/components/PageBanner';
 import { SectionHeading } from '@/components/ui';
 import { faqs } from '@/data/faq';
+import { img } from '@/data/images';
 import { usePrefersReducedMotion } from '@/hooks/useReducedMotion';
 
 export default function Contact() {
@@ -17,9 +19,15 @@ export default function Contact() {
         description="Find answers to common questions about Jattari, its heritage, markets, travel and community."
         path="/contact"
       />
+      <PageBanner
+        title={<><span className="shimmer-text">FAQ</span></>}
+        subtitle="Quick answers about Jattari's heritage, travel, markets, community and local services."
+        crumbs={[{ label: 'FAQ' }]}
+        image={img('contact-banner', 1600, 900)}
+      />
       <section
         aria-labelledby="contact-faq-heading"
-        className="min-h-[70vh] scroll-mt-24 bg-cream/60 pb-16 pt-32 dark:bg-royal-deep/40 sm:pt-36"
+        className="min-h-[70vh] scroll-mt-24 bg-cream/60 py-16 dark:bg-royal-deep/40 sm:py-20"
       >
         <div className="container-x">
           <SectionHeading

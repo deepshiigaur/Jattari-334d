@@ -3,7 +3,7 @@
 ## Product intent & audience
 
 - Community portal for Jattari (locality in Uttar Pradesh, India, pin code 334).
-- Multi-page site: Home, Jattari 334, Explore, Markets & Malls, Projects, Contact, Sitemap, detail pages, 404.
+- Multi-page site: Home, Jattari 334d, Explore, Markets & Malls, Projects, Contact, Sitemap, detail pages, 404.
 - Features: interactive maps, detailed local guides, animated components.
 - Audience: residents, visitors, and prospective investors/shoppers.
 

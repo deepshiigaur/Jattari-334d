@@ -5,7 +5,7 @@ export interface NavItem {
 
 export const navItems: NavItem[] = [
   { label: 'Home', to: '/' },
-  { label: 'Jattari 334', to: '/jattari-334' },
+  { label: 'Jattari 334d', to: '/jattari-334d' },
   { label: 'Explore', to: '/explore' },
   { label: 'Markets & Malls', to: '/markets-malls' },
   { label: "What's happening next", to: '/projects' },
@@ -14,7 +14,7 @@ export const navItems: NavItem[] = [
 
 export const siteRoutes = [
   { path: '/', name: 'Home' },
-  { path: '/jattari-334', name: 'About — Jattari 334' },
+  { path: '/jattari-334d', name: 'About — Jattari 334d' },
   { path: '/explore', name: 'Explore Jattari' },
   { path: '/markets-malls', name: 'Nearby Markets & Malls' },
   { path: '/projects', name: 'Featured Projects' },
