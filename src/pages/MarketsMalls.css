@@ -211,7 +211,7 @@
   position: relative;
   isolation: isolate;
   display: flex;
-  flex: 1 0 220px;
+  flex: 0 0 auto;
   flex-direction: column;
   align-items: flex-start;
   justify-content: space-between;
@@ -277,6 +277,7 @@
 .market-space-cta-action {
   display: inline-flex;
   min-height: 42px;
+  flex-shrink: 0;
   align-items: center;
   justify-content: center;
   gap: 8px;
@@ -287,6 +288,7 @@
   color: var(--acx);
   font-size: 12px;
   font-weight: 700;
+  white-space: nowrap;
   text-decoration: none;
   transition: background-color 0.3s, color 0.3s, border-color 0.3s, transform 0.3s;
 }

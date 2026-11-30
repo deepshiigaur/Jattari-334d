@@ -11,7 +11,7 @@ import { navItems, siteConfig } from '@/data/site';
 
 export function Footer() {
   return (
-    <footer className="relative mt-20 bg-royal-deep pb-4 text-cream">
+    <footer className="relative bg-royal-deep pb-4 text-cream">
       <div className="absolute inset-x-0 -top-px h-px bg-gold-gradient" />
 
       <div className="container-x grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-4">

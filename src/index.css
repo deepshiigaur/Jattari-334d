@@ -209,13 +209,6 @@
   }
   .projects-page-banner img {
     object-position: center top;
-    transform: translateY(5.5rem);
-    transform-origin: center top;
-  }
-  @media (max-width: 767px) {
-    .projects-page-banner img {
-      transform: translateY(5rem);
-    }
   }
   .hero-particle {
     position: absolute;
@@ -418,7 +411,7 @@
     @apply absolute left-5 top-5 z-10 font-display text-4xl text-white/85;
   }
   .attraction-vertical-title {
-    @apply absolute bottom-8 left-1/2 z-10 max-w-none -translate-x-1/2 -rotate-90 whitespace-nowrap font-display text-xl text-white;
+    @apply absolute left-1/2 top-1/2 z-10 max-w-none -translate-x-1/2 -translate-y-1/2 -rotate-90 whitespace-nowrap font-display text-xl text-white;
     transition: opacity 250ms ease;
   }
   .attraction-copy {
