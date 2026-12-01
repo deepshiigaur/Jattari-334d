@@ -27,7 +27,7 @@ export function Splash() {
             <div className="relative">
               <div className="absolute -inset-4 rounded-full bg-gold/20 blur-xl animate-pulse" />
               <img
-                src="/images/jattari-logo.webp"
+                src="/images/jattari-logo.png"
                 alt="Jattari, Aligarh, Uttar Pradesh"
                 className="relative w-56 max-w-[80vw] drop-shadow-[0_2px_8px_rgba(245,197,66,0.45)]"
               />

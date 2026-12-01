@@ -30,7 +30,7 @@ export function Navbar() {
           <Link to="/" className="group flex items-center gap-2.5" aria-label="Jattari home">
             <span className="relative">
               <span className="absolute -inset-1 rounded-lg bg-gold/30 blur-md opacity-0 group-hover:opacity-100 transition" />
-              <img src="/images/jattari-logo.webp" alt="" className="relative h-10 w-[72px] object-contain drop-shadow-[0_1px_2px_rgba(11,31,75,0.65)] sm:h-12 sm:w-[86px]" />
+              <img src="/images/jattari-logo.png" alt="" className="relative h-10 w-[72px] object-contain drop-shadow-[0_1px_2px_rgba(11,31,75,0.65)] sm:h-12 sm:w-[86px]" />
             </span>
           </Link>
 

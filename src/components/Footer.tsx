@@ -18,9 +18,9 @@ export function Footer() {
         <div>
           <div className="flex items-center gap-2.5">
             <img
-              src="/images/jattari-logo.webp"
+              src="/images/jattari-logo.png"
               alt="Jattari, Aligarh, Uttar Pradesh"
-              className="h-14 w-[98px] object-contain drop-shadow-[0_1px_2px_rgba(245,197,66,0.35)]"
+              className="h-20 w-[140px] object-contain drop-shadow-[0_1px_2px_rgba(245,197,66,0.35)]"
             />
           </div>
           <p className="mt-4 text-sm leading-relaxed text-cream/70">
